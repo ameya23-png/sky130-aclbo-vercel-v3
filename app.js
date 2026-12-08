@@ -15,6 +15,12 @@
     paretoHitTargets: [],
     skyHitTargets: [],
     pgX: [...BENCH.algorithms.ACL_BO.runs[1].best.x],
+    storyScene: 2,
+    storyEval: 86,
+    storySeed: "20",
+    storyCompare: true,
+    storyPlaying: false,
+    storyPlayTimer: null,
   };
 
   // ---------------- TOAST HELPER ----------------
@@ -45,6 +51,7 @@
 
   window.switchTab = function (tab) {
     if (tab !== "benchmarks") stopPlay();
+    if (tab !== "story") stopScrollyPlay();
     state.tab = tab;
     document.querySelectorAll(".seg-tab").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
@@ -56,7 +63,9 @@
     seedSel.classList.toggle("hidden", tab !== "benchmarks");
 
     requestAnimationFrame(() => {
-      if (tab === "benchmarks") {
+      if (tab === "story") {
+        activateScrollyStep(state.storyScene, false);
+      } else if (tab === "benchmarks") {
         drawConvergence();
         drawPareto();
       } else if (tab === "library") {
@@ -919,6 +928,397 @@
     navigator.clipboard?.writeText(cur.code).then(() => showToast(`Copied ${cur.filename}!`));
   };
 
+  // ---------------- SCROLLYTELLING STORY ENGINE ----------------
+  const SCENE_META = {
+    1: {
+      title: "Active Scene [Step 01]: The 0-in-3,000 SKY130 Wall",
+      sub: "Broad random sampling (dataset.csv) vs. the narrow 2.47% feasible island in SkyWater 130nm",
+    },
+    2: {
+      title: "Active Scene [Step 02]: ACL-BO Convergence vs. Baselines",
+      sub: "Best valid power (mW) across 200 SPICE evaluations · Scrub or press Play to watch the race live",
+    },
+    3: {
+      title: "Active Scene [Step 03]: Pareto Tradeoffs & 6K SPICE Map",
+      sub: "Power (mW) vs. DC Gain (dB) across ACL-BO, Diff Evolution, Random, and valid SKY130 runs",
+    },
+    4: {
+      title: "Active Scene [Step 04]: Winner Anatomy & 27-Corner PVT",
+      sub: "Seed 20 Try #86 tuned transistor profile (left) & Gap 2 corner verification matrix (right)",
+    },
+  };
+
+  window.activateScrollyStep = function (stepNum, shouldScroll = false) {
+    state.storyScene = Number(stepNum);
+
+    for (let i = 1; i <= 4; i++) {
+      const card = document.getElementById("scrolly-step-" + i);
+      const kicker = document.getElementById("scrolly-kicker-" + i);
+      if (!card || !kicker) continue;
+      card.classList.toggle("active", i === state.storyScene);
+      card.classList.toggle("passed", i < state.storyScene);
+      const status = i < state.storyScene ? "PASSED" : i === state.storyScene ? "ACTIVE NOW" : "NEXT";
+      kicker.textContent = `STEP 0${i} · ${status}`;
+    }
+
+    document.querySelectorAll(".scrolly-scene-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.scene) === state.storyScene);
+    });
+
+    const meta = SCENE_META[state.storyScene];
+    const titleEl = document.getElementById("scrolly-scene-title");
+    const subEl = document.getElementById("scrolly-scene-sub");
+    if (titleEl && meta) titleEl.textContent = meta.title;
+    if (subEl && meta) subEl.textContent = meta.sub;
+
+    if (shouldScroll) {
+      const target = document.getElementById("scrolly-step-" + state.storyScene);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    updateScrollyReadout();
+    drawScrollyScene();
+  };
+
+  function updateScrollyReadout() {
+    const el = document.getElementById("scrolly-eval-readout");
+    if (!el) return;
+    const ev = state.storyEval;
+    const phase = ev <= 20 ? "LHS_WARMUP" : "ACL_BO";
+    let bestP = 0.619;
+    let bestG = 80.9;
+
+    if (state.storySeed === "all") {
+      const val = BENCH.algorithms.ACL_BO.meanBsf[ev - 1];
+      bestP = val != null ? val : 0.637;
+      bestG = 78.4;
+    } else {
+      const sIdx = BENCH.seeds.indexOf(Number(state.storySeed));
+      const run = BENCH.algorithms.ACL_BO.runs[sIdx >= 0 ? sIdx : 1];
+      const traceVal = run.bsf[ev - 1];
+      bestP = traceVal != null ? traceVal : run.best.p;
+      bestG = run.best.g;
+    }
+
+    el.textContent = `Eval #${ev} / 200 · Phase: ${phase} · Best Power: ${bestP.toFixed(3)} mW (Gain ${bestG.toFixed(1)} dB)`;
+  }
+
+  window.onScrollyEvalScrub = function (val) {
+    state.storyEval = Number(val);
+    updateScrollyReadout();
+    if (state.storyScene !== 2) activateScrollyStep(2, false);
+    else drawScrollyScene();
+  };
+
+  window.onScrollySeedChange = function (val) {
+    state.storySeed = val;
+    updateScrollyReadout();
+    drawScrollyScene();
+  };
+
+  window.toggleScrollyCompare = function () {
+    state.storyCompare = !state.storyCompare;
+    const btn = document.getElementById("scrolly-compare-btn");
+    if (btn) {
+      btn.classList.toggle("active", state.storyCompare);
+      btn.innerHTML = state.storyCompare ? "Compare: Random / DE &#10003;" : "Compare: Random / DE";
+    }
+    drawScrollyScene();
+  };
+
+  function stopScrollyPlay() {
+    state.storyPlaying = false;
+    clearInterval(state.storyPlayTimer);
+    const btn = document.getElementById("scrolly-play-btn");
+    if (btn) btn.innerHTML = "&#9654; Play";
+  }
+
+  window.toggleScrollyPlay = function () {
+    if (state.storyPlaying) {
+      stopScrollyPlay();
+      return;
+    }
+    if (state.storyScene !== 2) activateScrollyStep(2, false);
+    if (state.storyEval >= 200) state.storyEval = 1;
+    state.storyPlaying = true;
+    const btn = document.getElementById("scrolly-play-btn");
+    if (btn) btn.innerHTML = "&#10074;&#10074; Pause";
+    state.storyPlayTimer = setInterval(() => {
+      state.storyEval += 2;
+      if (state.storyEval >= 200) {
+        state.storyEval = 200;
+        stopScrollyPlay();
+      }
+      const slider = document.getElementById("scrolly-slider");
+      if (slider) slider.value = state.storyEval;
+      updateScrollyReadout();
+      drawScrollyScene();
+    }, 35);
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (state.view !== "explore" || state.tab !== "story") return;
+      const focusY = window.innerHeight * 0.42;
+      let closestStep = state.storyScene;
+      let minDist = Infinity;
+      for (let i = 1; i <= 4; i++) {
+        const card = document.getElementById("scrolly-step-" + i);
+        if (!card) continue;
+        const rect = card.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.45;
+        const dist = Math.abs(center - focusY);
+        if (dist < minDist) {
+          minDist = dist;
+          closestStep = i;
+        }
+      }
+      if (closestStep !== state.storyScene) {
+        activateScrollyStep(closestStep, false);
+      }
+    },
+    { passive: true }
+  );
+
+  function drawScrollyScene() {
+    const canvas = document.getElementById("scrolly-canvas");
+    if (!canvas) return;
+    const { ctx, w, h } = setupCanvas("scrolly-canvas", 255);
+    ctx.fillStyle = "#121f38";
+    ctx.fillRect(0, 0, w, h);
+
+    if (state.storyScene === 1) {
+      const pad = { l: 50, r: 22, t: 22, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const xMap = (p) => pad.l + ((Math.min(2.2, Math.max(0.3, p)) - 0.3) / 1.9) * pw;
+      const yMap = (g) => pad.t + ((90 - Math.min(90, Math.max(20, g))) / 70) * ph;
+
+      ctx.fillStyle = "rgba(52, 211, 153, 0.10)";
+      ctx.fillRect(xMap(0.3), yMap(90), xMap(1.0) - xMap(0.3), yMap(60) - yMap(90));
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.55)";
+      ctx.setLineDash([5, 4]);
+      ctx.strokeRect(xMap(0.3), yMap(90), xMap(1.0) - xMap(0.3), yMap(60) - yMap(90));
+      ctx.setLineDash([]);
+
+      for (let i = 0; i < 160; i++) {
+        const p = 0.45 + ((i * 73) % 100) / 62;
+        const g = 24 + ((i * 41) % 100) * 0.54;
+        if (p <= 1.0 && g >= 60) continue;
+        ctx.fillStyle = "rgba(248, 113, 113, 0.32)";
+        ctx.beginPath();
+        ctx.arc(xMap(p), yMap(g), 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      BENCH.algorithms.ACL_BO.runs.forEach((r) => {
+        r.feasiblePoints.forEach((pt) => {
+          ctx.fillStyle = "rgba(52, 211, 153, 0.85)";
+          ctx.beginPath();
+          ctx.arc(xMap(pt.p), yMap(pt.g), 3.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      ctx.fillStyle = "#fca311";
+      ctx.beginPath();
+      ctx.arc(xMap(0.619), yMap(80.92), 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = "bold 11px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#fca311";
+      ctx.fillText("ACL-BO 0.619 mW", xMap(0.619) + 10, yMap(80.92) + 4);
+      ctx.fillStyle = "#34d399";
+      ctx.fillText("FEASIBLE ISLAND (2.47%)", xMap(0.33), yMap(86));
+      ctx.fillStyle = "#f87171";
+      ctx.fillText("0 / 3,000 BROAD RANDOM PASS", xMap(1.12), yMap(34));
+    } else if (state.storyScene === 2) {
+      const pad = { l: 52, r: 22, t: 22, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const yMin = 0.58;
+      const yMax = 1.02;
+      const xMap = (t) => pad.l + ((t - 1) / 199) * pw;
+      const yMap = (v) => pad.t + ((yMax - v) / (yMax - yMin)) * ph;
+
+      ctx.strokeStyle = "#24375a";
+      ctx.lineWidth = 1;
+      ctx.font = "10.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#8c9ab5";
+      ctx.textAlign = "right";
+      [0.6, 0.7, 0.8, 0.9, 1.0].forEach((yv) => {
+        const y = yMap(yv);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+        ctx.fillText(yv.toFixed(2), pad.l - 8, y + 4);
+      });
+
+      ctx.textAlign = "center";
+      [1, 25, 50, 75, 100, 125, 150, 175, 200].forEach((xv) => {
+        ctx.fillText(String(xv), xMap(xv), h - 10);
+      });
+
+      const sIdx = state.storySeed === "all" ? -1 : BENCH.seeds.indexOf(Number(state.storySeed));
+      const drawTrace = (arr, color, dash, width) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < arr.length; i++) {
+          const v = arr[i];
+          if (v == null) continue;
+          const x = xMap(i + 1);
+          const y = yMap(Math.min(yMax, Math.max(yMin, v)));
+          if (!started) {
+            ctx.moveTo(x, y);
+            started = true;
+          } else {
+            ctx.lineTo(x, y);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const aclArr = sIdx === -1 ? BENCH.algorithms.ACL_BO.meanBsf : BENCH.algorithms.ACL_BO.runs[sIdx].bsf;
+      const deArr = sIdx === -1 ? BENCH.algorithms.Differential_Evolution.meanBsf : BENCH.algorithms.Differential_Evolution.runs[sIdx].bsf;
+      const rsArr = sIdx === -1 ? BENCH.algorithms.Random_Search.meanBsf : BENCH.algorithms.Random_Search.runs[sIdx].bsf;
+
+      if (state.storyCompare) {
+        drawTrace(rsArr, "#6f7f9e", [5, 4], 1.8);
+        drawTrace(deArr, "#cbd5e1", [8, 4], 2.0);
+      }
+      drawTrace(aclArr, "#fca311", [], 2.8);
+
+      const curX = xMap(state.storyEval);
+      ctx.strokeStyle = "rgba(252, 163, 17, 0.65)";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(curX, pad.t);
+      ctx.lineTo(curX, h - pad.b);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const curVal = aclArr[state.storyEval - 1];
+      if (curVal != null) {
+        const cy = yMap(Math.min(yMax, Math.max(yMin, curVal)));
+        ctx.fillStyle = "#fca311";
+        ctx.beginPath();
+        ctx.arc(curX, cy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#fca311";
+      ctx.fillText("— ACL-BO", w - 125, 24);
+      if (state.storyCompare) {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText("-- Diff Evol", w - 125, 40);
+        ctx.fillStyle = "#8c9ab5";
+        ctx.fillText(".. Random", w - 125, 56);
+      }
+    } else if (state.storyScene === 3) {
+      const pad = { l: 52, r: 22, t: 22, b: 34 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const xMap = (p) => pad.l + ((Math.min(1.06, Math.max(0.58, p)) - 0.58) / 0.48) * pw;
+      const yMap = (g) => pad.t + ((88 - Math.min(88, Math.max(56, g))) / 32) * ph;
+
+      ctx.strokeStyle = "#24375a";
+      ctx.font = "10.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#8c9ab5";
+      ctx.textAlign = "right";
+      [60, 68, 76, 84].forEach((gv) => {
+        const y = yMap(gv);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(w - pad.r, y);
+        ctx.stroke();
+        ctx.fillText(gv + " dB", pad.l - 8, y + 4);
+      });
+
+      BENCH.algorithms.Random_Search.runs.forEach((r) => {
+        r.feasiblePoints.forEach((pt) => {
+          ctx.fillStyle = "rgba(111, 127, 158, 0.55)";
+          ctx.beginPath();
+          ctx.arc(xMap(pt.p), yMap(pt.g), 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      BENCH.algorithms.Differential_Evolution.runs.forEach((r) => {
+        r.feasiblePoints.forEach((pt) => {
+          ctx.fillStyle = "rgba(203, 213, 225, 0.7)";
+          ctx.beginPath();
+          ctx.arc(xMap(pt.p), yMap(pt.g), 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      BENCH.algorithms.ACL_BO.runs.forEach((r) => {
+        r.feasiblePoints.forEach((pt) => {
+          ctx.fillStyle = "#fca311";
+          ctx.beginPath();
+          ctx.arc(xMap(pt.p), yMap(pt.g), 4.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#fca311";
+      ctx.fillText("● ACL-BO Pareto Hits (0.619–0.659 mW)", pad.l + 10, 24);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("● Diff Evolution", pad.l + 10, 40);
+      ctx.fillStyle = "#8c9ab5";
+      ctx.fillText("● Random Search", pad.l + 10, 56);
+    } else {
+      const win = BENCH.algorithms.ACL_BO.runs[1].best;
+      const names = BENCH.mockParamNames;
+      const bounds = BENCH.mockBounds;
+
+      ctx.font = "bold 11px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#fca311";
+      ctx.textAlign = "left";
+      ctx.fillText("SEED 20 #86 · 8 TUNED KNOBS", 18, 24);
+
+      win.x.forEach((val, idx) => {
+        const y = 40 + idx * 25;
+        const [lo, hi] = bounds[idx];
+        const pct = Math.max(0.08, Math.min(1, (val - lo) / (hi - lo)));
+        ctx.fillStyle = "#b0b8c9";
+        ctx.fillText(names[idx], 18, y + 10);
+        ctx.fillStyle = "#1f3154";
+        ctx.fillRect(74, y, w * 0.42, 11);
+        ctx.fillStyle = "#fca311";
+        ctx.fillRect(74, y, w * 0.42 * pct, 11);
+      });
+
+      const gx = w * 0.58;
+      ctx.fillStyle = "#34d399";
+      ctx.fillText("27-CORNER PVT MATRIX (GAP 2)", gx, 24);
+      const corners = ["tt", "ss", "ff"];
+      const temps = ["-40°C", "27°C", "125°C"];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const bx = gx + c * 62;
+          const by = 46 + r * 58;
+          const isNom = r === 1 && c === 0;
+          ctx.fillStyle = isNom ? "rgba(252, 163, 17, 0.22)" : "rgba(31, 49, 84, 0.7)";
+          ctx.strokeStyle = isNom ? "#fca311" : "rgba(230,230,228,0.18)";
+          ctx.strokeRect(bx, by, 54, 46);
+          ctx.fillRect(bx, by, 54, 46);
+          ctx.fillStyle = isNom ? "#fca311" : "#e6e6e4";
+          ctx.fillText(`${corners[c]}·${temps[r]}`, bx + 5, by + 20);
+          ctx.fillStyle = "#8c9ab5";
+          ctx.fillText("3 VDDs", bx + 5, by + 36);
+        }
+      }
+    }
+  }
   // ---------------- INIT ----------------
   function init() {
     renderStaticTables();

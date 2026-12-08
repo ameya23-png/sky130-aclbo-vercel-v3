@@ -42,8 +42,7 @@
             3,000 random SPICE guesses produced zero working amplifiers. By focusing cleanly on <strong>Gap 1</strong> under typical-typical (<code>tt</code>) parameters, our Active Constraint-Learning Bayesian Optimizer finds a valid <strong>0.619 mW</strong> circuit within 200 tries.
           </p>
           <div class="hero-ctas">
-            <button class="btn-primary btn-primary-lg" onclick="openExplore('benchmarks')">Explore Hybrid A + C Lab &rarr;</button>
-            <button class="btn-ghost" onclick="openExplore('story')">Read EL Report Story &rarr;</button>
+<button class="btn-primary btn-primary-lg" onclick="openExplore('benchmarks')">Explore ACL-BO Lab &rarr;</button>            <button class="btn-ghost" onclick="openExplore('story')">Read EL Report Story &rarr;</button>
           </div>
           <div class="specs-inline">
             <span>Gain &ge; 60 dB</span> &middot;
@@ -193,13 +192,13 @@
 
     <main class="workspace">
 
-      <!-- ---------- TAB 1: EL STORY ---------- -->
+      <!-- ---------- TAB 1: EL STORY (SCROLLYTELLING) ---------- -->
       <div id="tab-story" class="tab-panel hidden">
         <div class="story-band">
           <div>
-            <div class="story-eyebrow">01 / EXPERIENTIAL LEARNING STORYLINE</div>
+            <div class="story-eyebrow">01 / EXPERIENTIAL LEARNING STORYLINE &middot; SCROLLYTELLING</div>
             <div class="story-title">From 0 / 3,000 Random Failures to 0.619 mW</div>
-            <div class="story-sub">Our exact step-by-step journey—written cleanly so every member of our first-year team can walk through the problem, scope, algorithm, and numbers with confidence.</div>
+            <div class="story-sub">Scroll the guided story rail on the left—the sticky visual canvas on the right morphs automatically through each milestone.</div>
           </div>
           <div class="gap-pills">
             <span class="gp solved">Gap 1: Sample Efficiency &#10003;</span>
@@ -208,133 +207,115 @@
           </div>
         </div>
 
-        <div class="chapter-nav">
-          <button class="chap-chip" onclick="scrollToId('chap-1')">01 &middot; The Problem</button>
-          <button class="chap-chip" onclick="scrollToId('chap-2')">02 &middot; 4 Gaps &rarr; 1 (tt)</button>
-          <button class="chap-chip" onclick="scrollToId('chap-3')">03 &middot; Why ACL-BO</button>
-          <button class="chap-chip" onclick="scrollToId('chap-4')">04 &middot; Build Order</button>
-        </div>
+        <div class="scrolly-layout">
+          <!-- LEFT: GUIDED STORY RAIL (SCROLLS) -->
+          <div class="scrolly-rail" id="scrolly-rail">
+            <div class="scrolly-rail-label">GUIDED STORY RAIL (SCROLLS)</div>
 
-        <div class="story-stack">
-          <!-- Chapter 1 -->
-          <article id="chap-1" class="chapter-card">
-            <div class="chap-kicker">CHAPTER 01 &middot; THE PROBLEM</div>
-            <h2 class="chap-h2">Tuning 8 Connected Knobs Without Breaking the Amplifier</h2>
-            <p class="chap-p">
-              Every phone and sensor uses tiny analog amplifiers on silicon chips. We worked on a classic <strong>Two-Stage Miller Op-Amp (OTA)</strong> in <strong>SkyWater 130nm</strong> (1.8 V supply). To make it work, you have to tune <strong>8 continuous numbers</strong> (transistor widths, lengths, bias current, and a compensation capacitor) at the same time—and fixing one metric almost always hurts another:
-            </p>
-            <div class="grid-4">
-              <div class="mini-box">
-                <div class="mini-title">DC Gain <span class="mini-val">&ge; 60 dB</span></div>
-                <div class="mini-body">How strongly the amplifier boosts a weak signal. Longer transistors help gain, but slow the circuit down.</div>
+            <article id="scrolly-step-1" class="scrolly-step-card passed" data-step="1" onclick="activateScrollyStep(1, true)">
+              <div class="scrolly-step-kicker" id="scrolly-kicker-1">STEP 01 &middot; PASSED</div>
+              <h3 class="scrolly-step-title">The 0-in-3,000 Analog Wall</h3>
+              <p class="scrolly-step-body">
+                Broad LHS sampling in <code>dataset.csv</code> fails 100% of the time across 8 SKY130 OTA parameters (<code>Gain &ge; 60 dB</code>, <code>GBW &ge; 50 MHz</code>, <code>PM &ge; 60&deg;</code>, <code>Power &le; 1.0 mW</code>).
+              </p>
+              <div class="scrolly-chip-row">
+                <span class="scrolly-chip bad">0 / 3,000 Broad Random</span>
+                <span class="scrolly-chip">6K Focused: 2.47% Yield</span>
+                <span class="scrolly-chip">Best Random: 0.8476 mW</span>
               </div>
-              <div class="mini-box">
-                <div class="mini-title">Bandwidth (GBW) <span class="mini-val">&ge; 50 MHz</span></div>
-                <div class="mini-body">How fast it reacts to changing signals. Higher current speeds it up, but burns more power.</div>
-              </div>
-              <div class="mini-box">
-                <div class="mini-title">Phase Margin <span class="mini-val">&ge; 60&deg;</span></div>
-                <div class="mini-body">How stable it is (too low and it oscillates). Bigger capacitor <code>Cc</code> stabilizes it, but lowers bandwidth.</div>
-              </div>
-              <div class="mini-box solved">
-                <div class="mini-title">Power <span class="mini-val">&le; 1.0 mW</span></div>
-                <div class="mini-body">How much energy it consumes. Our main goal: push power <strong>as low as possible</strong> while passing all 3 rules above.</div>
-              </div>
-            </div>
-            <div class="callout-bar">
-              <strong>Why random guessing fails:</strong> When we ran <strong>3,000 random combinations</strong> in our real <code>ngspice</code> simulator (<code>dataset.csv</code>), <strong>0 out of 3,000 passed (0.00%)</strong>. Even across <strong>6,000 focused simulations</strong> (<code>dataset_all.csv</code>), only <strong>148 passed (2.47%)</strong>—bottoming out at <strong>0.8476 mW</strong>.
-            </div>
-          </article>
+            </article>
 
-          <!-- Chapter 2 -->
-          <article id="chap-2" class="chapter-card">
-            <div class="chap-kicker">CHAPTER 02 &middot; LITERATURE RESEARCH &amp; SMART SCOPING</div>
-            <h2 class="chap-h2">4 Research Gaps Found &rarr; Why We Solved Only Gap 1 at Nominal <code>tt</code></h2>
-            <p class="chap-p">
-              Reading AI-for-chip-design research showed <strong>4 big open gaps</strong>. As first-year students, trying to solve all four at once would mean doing none of them well. So we intentionally scoped our project to <strong>solve Gap 1 thoroughly</strong> under nominal typical-typical (<code>tt</code>, 27&deg;C, 1.8 V) chip parameters:
-            </p>
-            <div class="grid-4">
-              <div class="mini-box solved">
-                <div class="mini-title">Gap 1 <span class="badge-accent">SOLVED</span></div>
-                <div class="mini-body"><strong>Sample Efficiency &amp; Tight Constraints.</strong> Finding minimum-power valid circuits in &le; 200 tries instead of thousands of slow SPICE runs.</div>
+            <article id="scrolly-step-2" class="scrolly-step-card active" data-step="2" onclick="activateScrollyStep(2, true)">
+              <div class="scrolly-step-kicker" id="scrolly-kicker-2">STEP 02 &middot; ACTIVE NOW</div>
+              <h3 class="scrolly-step-title">ACL-BO Breaks the 0.62 mW Barrier</h3>
+              <p class="scrolly-step-body">
+                Scoped cleanly to Gap 1 at nominal <code>tt</code> (27&deg;C, 1.8 V): after 20 LHS warmup points, 5 Mat&eacute;rn-5/2 Gaussian Processes learn continuous constraint penalties (<code>cEI = EI &times; PoF</code>) and drive power down to <strong>0.619 mW (-26.7%)</strong>.
+              </p>
+              <div class="scrolly-chip-row">
+                <span class="scrolly-chip">20 LHS Warmup</span>
+                <span class="scrolly-chip">5 Mat&eacute;rn-5/2 GPs</span>
+                <span class="scrolly-chip good">0.619 mW Winner (-26.7%)</span>
               </div>
-              <div class="mini-box">
-                <div class="mini-title">Gap 2 <span class="pill-subtle">Future Work</span></div>
-                <div class="mini-body"><strong>PVT Corners (Hot/Cold/Voltage Drift).</strong> We optimized at nominal <code>tt</code> only, and wrote <code>pvt_sweeper.py</code> to verify 27 corners afterward.</div>
-              </div>
-              <div class="mini-box">
-                <div class="mini-title">Gap 3 <span class="pill-subtle">Out of Scope</span></div>
-                <div class="mini-body"><strong>Physical Layout Parasitics (PEX).</strong> Accounting for tiny extra wire R/C after drawing physical silicon masks.</div>
-              </div>
-              <div class="mini-box">
-                <div class="mini-title">Gap 4 <span class="pill-subtle">Out of Scope</span></div>
-                <div class="mini-body"><strong>Cross-Topology Generalization.</strong> One AI sizing any arbitrary circuit family automatically without retraining.</div>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Chapter 3 -->
-          <article id="chap-3" class="chapter-card">
-            <div class="chap-kicker">CHAPTER 03 &middot; WHY THAT LED TO ACL-BO</div>
-            <h2 class="chap-h2">Picking the Right AI for a 200-Try Budget</h2>
-            <p class="chap-p">
-              Once we locked into <strong>Gap 1</strong> (tiny valid region + strict 200-try budget) at nominal <code>tt</code> settings, the algorithm choice became clear:
-            </p>
-            <div class="grid-3">
-              <div class="mini-box">
-                <div class="mini-title">Why not Pure Neural Nets / RL?</div>
-                <div class="mini-body">Deep learning needs thousands of simulations just to train—which directly breaks Gap 1 when SPICE simulations are expensive.</div>
+            <article id="scrolly-step-3" class="scrolly-step-card" data-step="3" onclick="activateScrollyStep(3, true)">
+              <div class="scrolly-step-kicker" id="scrolly-kicker-3">STEP 03 &middot; NEXT</div>
+              <h3 class="scrolly-step-title">Pareto Tradeoffs &amp; 6K SPICE Map</h3>
+              <p class="scrolly-step-body">
+                Compare Gain, Phase Margin, and GBW margins across ACL-BO, Differential Evolution, Random Search, and all 148 real <code>ngspice</code> feasible designs in <code>dataset_all.csv</code>.
+              </p>
+              <div class="scrolly-chip-row">
+                <span class="scrolly-chip">100% Seed Success (5/5)</span>
+                <span class="scrolly-chip">-21.2% Power vs DE</span>
+                <span class="scrolly-chip">148 Valid SKY130 Runs</span>
               </div>
-              <div class="mini-box">
-                <div class="mini-title">Why not Genetic Algorithms (DE)?</div>
-                <div class="mini-body">Evolutionary search explores blindly without a probability map, wasting many generations on broken designs or getting stuck near ~0.81 mW.</div>
-              </div>
-              <div class="mini-box solved">
-                <div class="mini-title">Why ACL-BO (Ours)?</div>
-                <div class="mini-body"><strong>Active Constraint-Learning Bayesian Optimization</strong> learns <em>how close</em> failed tries were to passing using 5 Gaussian Processes, then picks the single highest-value next test via <code>cEI = EI &times; PoF</code>.</div>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Chapter 4 -->
-          <article id="chap-4" class="chapter-card">
-            <div class="chap-kicker">CHAPTER 04 &middot; EXACT BUILD SEQUENCE</div>
-            <h2 class="chap-h2">How We Built Everything Step by Step</h2>
-            <div class="step-row">
-              <div class="step-card">
-                <div>
-                  <div class="step-num">STEP 01</div>
-                  <div class="mini-title" style="margin-top:6px;">SPICE Engine</div>
-                  <div class="mini-body">Connected Python to <code>ngspice</code> on SkyWater 130nm at nominal <code>tt</code> (27&deg;C, 1.8 V) to auto-read Gain, GBW, PM, and Power.</div>
-                </div>
-                <button class="step-link" onclick="openCodeFile('spice_engine.py')">View spice_engine.py &rarr;</button>
+            <article id="scrolly-step-4" class="scrolly-step-card" data-step="4" onclick="activateScrollyStep(4, true)">
+              <div class="scrolly-step-kicker" id="scrolly-kicker-4">STEP 04 &middot; NEXT</div>
+              <h3 class="scrolly-step-title">Winner Anatomy &amp; 27-Corner PVT</h3>
+              <p class="scrolly-step-body">
+                Inspect Seed 20 Run #86 transistor widths/lengths (<code>W12</code>&ndash;<code>W7</code>, <code>Ibias</code>, <code>Cc</code>) and Gap 2 corner robustness readiness across <code>tt/ss/ff</code>, <code>-40&deg;C to 125&deg;C</code>, and <code>&plusmn;10% VDD</code>.
+              </p>
+              <div class="scrolly-chip-row">
+                <span class="scrolly-chip good">80.92 dB Gain &middot; 61.49&deg; PM</span>
+                <span class="scrolly-chip">51.43 MHz GBW</span>
+                <button class="scrolly-inline-btn" onclick="event.stopPropagation(); inspectDefaultWinner();">Inspect Seed 20 #86 &rarr;</button>
               </div>
-              <div class="step-card">
-                <div>
-                  <div class="step-num">STEP 02</div>
-                  <div class="mini-title" style="margin-top:6px;">Hit the 0 / 3,000 Wall</div>
-                  <div class="mini-body">3,000 random guesses failed completely. Guided search mapped 50 good designs and 6,000 total runs (2.47% pass rate).</div>
-                </div>
-                <button class="step-link" onclick="switchTab('library')">Browse 6K Library &rarr;</button>
+            </article>
+          </div>
+
+          <!-- RIGHT: STICKY VISUAL CANVAS -->
+          <div class="scrolly-sticky">
+            <div class="scrolly-sticky-top">
+              <div class="scrolly-sticky-badge">
+                <span class="scrolly-pill">STICKY VISUAL CANVAS</span>
+                <span class="scrolly-morph-note">&middot; Morphs automatically on scroll</span>
               </div>
-              <div class="step-card">
-                <div>
-                  <div class="step-num">STEP 03</div>
-                  <div class="mini-title" style="margin-top:6px;">Built ACL-BO</div>
-                  <div class="mini-body">20 Latin Hypercube starting tries &rarr; continuous normalized penalties &rarr; 5 Mat&eacute;rn-5/2 GPs &rarr; 70% global + 30% local cEI search.</div>
-                </div>
-                <button class="step-link" onclick="openCodeFile('ai_engine.py')">View ai_engine.py &rarr;</button>
+              <span class="scrolly-tt-tag">Gap 1 &middot; Nominal tt (27&deg;C, 1.8 V)</span>
+            </div>
+
+            <div class="scrolly-scene-head">
+              <div class="scrolly-scene-title" id="scrolly-scene-title">Active Scene [Step 02]: ACL-BO Convergence vs. Baselines</div>
+              <div class="scrolly-scene-sub" id="scrolly-scene-sub">Best valid power (mW) across 200 SPICE evaluations &middot; Scrub or press Play to watch the race live</div>
+            </div>
+
+            <div class="scrolly-canvas-box">
+              <canvas id="scrolly-canvas" class="chart-canvas" height="255"></canvas>
+            </div>
+
+            <!-- INTERACTIVE EVAL SCRUBBER -->
+            <div class="scrolly-scrubber">
+              <div class="scrolly-scrub-head">
+                <span class="scrolly-scrub-label">INTERACTIVE EVAL SCRUBBER (PLAY OPTIMIZATION LIVE)</span>
+                <span class="scrolly-scrub-readout" id="scrolly-eval-readout">Eval #86 / 200 &middot; Phase: ACL_BO &middot; Best Power: 0.619 mW (Gain 80.9 dB)</span>
               </div>
-              <div class="step-card">
-                <div>
-                  <div class="step-num">STEP 04</div>
-                  <div class="mini-title" style="margin-top:6px;">Fair 5-Seed Race</div>
-                  <div class="mini-body">Benchmarked ACL-BO vs. Random Search &amp; Differential Evolution across 5 seeds (200 tries each) on metrics M1&ndash;M4.</div>
-                </div>
-                <button class="step-link" onclick="switchTab('benchmarks')">Open Bento Benchmarks &rarr;</button>
+              <input type="range" id="scrolly-slider" class="scrolly-slider" min="1" max="200" value="86" oninput="onScrollyEvalScrub(this.value)" />
+              <div class="scrolly-controls">
+                <button class="btn-subtle btn-sm" id="scrolly-play-btn" onclick="toggleScrollyPlay()">&#9654; Play</button>
+                <select id="scrolly-seed-sel" class="seed-select scrolly-select" onchange="onScrollySeedChange(this.value)">
+                  <option value="20" selected>Seed 20 (0.619 mW)</option>
+                  <option value="all">All Seeds (Mean)</option>
+                  <option value="10">Seed 10 (0.629 mW)</option>
+                  <option value="30">Seed 30 (0.640 mW)</option>
+                  <option value="40">Seed 40 (0.659 mW)</option>
+                  <option value="50">Seed 50 (0.637 mW)</option>
+                </select>
+                <button class="btn-subtle btn-sm active" id="scrolly-compare-btn" onclick="toggleScrollyCompare()">Compare: Random / DE &#10003;</button>
               </div>
             </div>
-          </article>
+
+            <!-- CANVAS SCENES AS USER SCROLLS -->
+            <div class="scrolly-scenes-foot">
+              <div class="scrolly-scenes-label">CANVAS SCENES AS USER SCROLLS:</div>
+              <div class="scrolly-scene-tabs">
+                <button class="scrolly-scene-btn" data-scene="1" onclick="activateScrollyStep(1, true)">01. 0/3000 Map</button>
+                <button class="scrolly-scene-btn active" data-scene="2" onclick="activateScrollyStep(2, true)">02. Convergence*</button>
+                <button class="scrolly-scene-btn" data-scene="3" onclick="activateScrollyStep(3, true)">03. Pareto 6K</button>
+                <button class="scrolly-scene-btn" data-scene="4" onclick="activateScrollyStep(4, true)">04. Winner + PVT</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
