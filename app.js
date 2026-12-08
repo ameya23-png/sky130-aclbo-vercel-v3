@@ -21,6 +21,7 @@
     storyCompare: true,
     storyPlaying: false,
     storyPlayTimer: null,
+    storyScrollLockUntil: 0,
   };
 
   // ---------------- TOAST HELPER ----------------
@@ -928,6 +929,7 @@
     navigator.clipboard?.writeText(cur.code).then(() => showToast(`Copied ${cur.filename}!`));
   };
 
+
   // ---------------- SCROLLYTELLING STORY ENGINE ----------------
   const SCENE_META = {
     1: {
@@ -972,6 +974,7 @@
     if (subEl && meta) subEl.textContent = meta.sub;
 
     if (shouldScroll) {
+      state.storyScrollLockUntil = Date.now() + 700;
       const target = document.getElementById("scrolly-step-" + state.storyScene);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -1060,6 +1063,7 @@
     "scroll",
     () => {
       if (state.view !== "explore" || state.tab !== "story") return;
+      if (Date.now() < state.storyScrollLockUntil) return;
       const focusY = window.innerHeight * 0.42;
       let closestStep = state.storyScene;
       let minDist = Infinity;
@@ -1084,7 +1088,7 @@
   function drawScrollyScene() {
     const canvas = document.getElementById("scrolly-canvas");
     if (!canvas) return;
-    const { ctx, w, h } = setupCanvas("scrolly-canvas", 255);
+    const { ctx, w, h } = setupCanvas("scrolly-canvas", 235);
     ctx.fillStyle = "#121f38";
     ctx.fillRect(0, 0, w, h);
 
@@ -1319,6 +1323,7 @@
       }
     }
   }
+
   // ---------------- INIT ----------------
   function init() {
     renderStaticTables();
