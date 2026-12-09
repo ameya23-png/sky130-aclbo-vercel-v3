@@ -221,6 +221,9 @@
         <span class="portal-link">Open Live Playground →</span>
       </button>
     </section>
+    <div style="margin-top:14px; display:flex; justify-content:center;">
+  <button id="home-ngspice-btn" class="btn-amber-sm" type="button">⚡ Run NGSPICE Simulation Demo</button>
+</div>
   </div>
 
   <!-- ==================== VIEW 2: EXPLORE ACL-BO LAB ==================== -->
@@ -235,6 +238,7 @@
         <!-- Gliding Segmented Pill Switcher -->
         <div class="tab-switcher" role="tablist">
           <div id="tab-glider" class="tab-glider"></div>
+          <button id="global-ngspice-btn" class="btn-ghost-sm" type="button">⚡ Run NGSPICE</button>
           <button class="tab-btn active" data-tab="story" role="tab">01 EL Story</button>
           <button class="tab-btn" data-tab="benchmarks" role="tab">02 Benchmarks</button>
           <button class="tab-btn" data-tab="library" role="tab">03 6K Library</button>
@@ -253,6 +257,7 @@
               <option value="50">Seed 50</option>
             </select>
           </label>
+          <button id="global-ngspice-btn" class="btn-ghost-sm" type="button">⚡ Run NGSPICE</button>
           <button id="global-inspector-btn" class="btn-amber-sm" type="button">Inspector</button>
         </div>
       </div>
@@ -604,6 +609,7 @@
               <h3>8-Knob Two-Stage Miller OTA Playground</h3>
             </div>
             <div class="inline-controls">
+              <button id="pg-ngspice-btn" class="btn-amber-sm" type="button">⚡ Run NGSPICE</button>
               <button id="pg-load-winner" class="btn-amber-sm" type="button">Load ACL-BO Winner</button>
               <button id="pg-load-spice" class="btn-ghost" type="button">Best SPICE (0.848 mW)</button>
               <button id="pg-random" class="btn-ghost" type="button">Random Guess</button>
@@ -633,7 +639,63 @@
             </div>
           </div>
         </div>
+<!-- Interactive NGSPICE Simulation Runner (Website Walkthrough + VS Code Bridge) -->
+          <section id="ngspice-runner-card" class="panel-card">
+            <div class="card-head">
+              <div>
+                <div class="mono-xs text-amber">LIVE SPICE NETLIST &amp; SIMULATION RUNNER</div>
+                <h3>Run NGSPICE Simulation (Website Walkthrough or VS Code Bridge)</h3>
+              </div>
+              <div class="ng-head-right">
+                <span id="ng-bridge-status" class="ng-badge-warn">CHECKING LOCAL BRIDGE...</span>
+                <button id="ng-check-bridge" class="btn-ghost-sm" type="button">Ping VS Code</button>
+              </div>
+            </div>
 
+            <div class="ng-toolbar">
+              <label class="ng-select-wrap">
+                <span>Corner</span>
+                <select id="ng-corner">
+                  <option value="tt" selected>TT (Typical)</option>
+                  <option value="ss">SS (Slow)</option>
+                  <option value="ff">FF (Fast)</option>
+                </select>
+              </label>
+              <label class="ng-select-wrap">
+                <span>Temp</span>
+                <select id="ng-temp">
+                  <option value="-40">-40 °C</option>
+                  <option value="27" selected>27 °C</option>
+                  <option value="125">125 °C</option>
+                </select>
+              </label>
+              <label class="ng-select-wrap">
+                <span>VDD</span>
+                <select id="ng-vdd">
+                  <option value="1.62">1.62 V</option>
+                  <option value="1.80" selected>1.80 V</option>
+                  <option value="1.98">1.98 V</option>
+                </select>
+              </label>
+              <button id="ng-run-btn" class="btn-amber-sm" type="button">▶ Run NGSPICE Simulation</button>
+              <button id="ng-download-cir" class="btn-ghost-sm" type="button">↓ Download .cir</button>
+              <button id="ng-copy-cmd" class="btn-ghost-sm" type="button">Copy ngspice -b Cmd</button>
+            </div>
+
+            <div id="ng-metrics-strip" class="ng-metrics-strip"></div>
+
+            <div class="ng-split-grid">
+              <div class="ng-pane">
+                <div class="ng-pane-bar"><span>sky130_ota.cir (Live Parameterized Netlist)</span><span class="text-muted">Auto-synced to 8 knobs</span></div>
+                <pre id="ng-netlist-pre" class="ng-pre"></pre>
+              </div>
+              <div class="ng-pane">
+                <div class="ng-pane-bar"><span>NGSPICE Execution Console</span><span class="text-muted">op · ac dec 40 1 1e9 · meas</span></div>
+                <pre id="ng-console" class="ng-pre ng-console-pre">Click "▶ Run NGSPICE Simulation" to trace how ngspice -b evaluates this circuit.
+For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code Terminal.</pre>
+              </div>
+            </div>
+          </section>
         <!-- Gap 2 Preview: 27-Corner PVT Matrix -->
         <div class="panel-card">
           <div class="panel-head">
@@ -688,6 +750,7 @@
     </div>
 
     <div class="drawer-foot">
+      <button id="insp-ngspice-btn" class="btn-ghost" type="button">⚡ Run in NGSPICE</button>
       <button id="insp-copy-btn" class="btn-secondary" type="button">Copy 8-Param Vector</button>
       <button id="insp-try-btn" class="btn-primary" type="button">Try in Playground →</button>
     </div>
@@ -700,5 +763,6 @@
   <script src="data/sky130.js"></script>
   <script src="data/sourceCode.js"></script>
   <script src="app.js"></script>
+  <script src="ngspice-runner.js"></script>
 </body>
 </html>
