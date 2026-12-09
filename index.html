@@ -10,243 +10,254 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ==================== VIEW 1: HOME ==================== -->
+  <!-- ==================== VIEW 1: HOME (STAGE 1) ==================== -->
   <div id="home-view" class="home-view">
     <canvas id="bg-circuit-canvas" aria-hidden="true"></canvas>
 
     <header class="home-header">
-      <div class="brand-lockup">
-        <span class="brand-dot"></span>
-        <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
-        <span class="brand-tag">130nm Two-Stage Miller OTA</span>
-      </div>
-      <div class="header-actions">
-        <button class="btn-ghost" data-nav-tab="story">01 EL Story</button>
-        <button class="btn-ghost" data-nav-tab="benchmarks">02 Benchmarks</button>
-        <button class="btn-amber-sm magnetic" data-nav-tab="story">Explore ACL-BO Lab →</button>
+      <div class="home-header-inner">
+        <div class="brand-lockup">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
+          <span class="brand-tag">130nm Two-Stage Miller OTA</span>
+        </div>
+        <nav class="header-actions" aria-label="Overview quick navigation">
+          <button class="btn-ghost" data-nav-tab="story" type="button">01 EL Story</button>
+          <button class="btn-ghost" data-nav-tab="benchmarks" type="button">02 Benchmarks</button>
+          <button class="btn-amber-sm magnetic" data-nav-tab="story" type="button">Explore ACL-BO Lab →</button>
+        </nav>
       </div>
     </header>
 
-    <main class="hero">
-      <!-- Left Column: Hero Copy & CTAs -->
-      <section class="hero-copy">
-        <div class="eyebrow-pill">
-          <span class="pulse-dot"></span>
-          SkyWater 130nm · tt · 27°C · 1.8V · C<sub>L</sub> = 5.0 pF
-        </div>
-        <h1 class="hero-headline">
-          Analog sizing,<br />
-          <span class="text-amber">26.7% less power.</span>
-        </h1>
-        <p class="hero-sub">
-          Broad sampling hits <strong>0 / 3,000</strong> valid SKY130 OTAs. Using 20 LHS warmups and
-          5 Matérn-5/2 Gaussian Processes optimizing <code>cEI = EI × PoF</code>, ACL-BO discovers a
-          verified <strong>0.619 mW</strong> circuit within 200 evaluations—outperforming Random Search
-          by <strong>26.7%</strong> and Differential Evolution by <strong>21.2%</strong> with
-          <strong>5/5 seed reliability</strong>.
-        </p>
-
-        <div class="hero-ctas">
-          <button class="btn-primary magnetic" data-nav-tab="benchmarks">
-            <span>Explore ACL-BO Lab →</span>
-          </button>
-          <button class="btn-secondary magnetic" data-nav-tab="story">
-            <span>Read EL Report Story →</span>
-          </button>
-        </div>
-
+    <main class="home-main">
+      <!-- Above-the-Fold Headline KPI Strip -->
+      <section class="home-kpi-section" aria-label="Headline optimization metrics">
         <div class="hero-metrics-strip">
           <div class="hero-metric">
-            <span class="hm-val text-amber">0.619 mW</span>
             <span class="hm-lbl">Seed 20 #86 Winner</span>
+            <span class="hm-val text-amber">0.619 mW</span>
           </div>
           <div class="hero-metric">
-            <span class="hm-val">-26.7%</span>
             <span class="hm-lbl">Power vs. Random</span>
+            <span class="hm-val">-26.7%</span>
           </div>
           <div class="hero-metric">
-            <span class="hm-val text-emerald">5 / 5</span>
             <span class="hm-lbl">100% Seed Reliability</span>
+            <span class="hm-val text-emerald">5 / 5</span>
           </div>
           <div class="hero-metric">
-            <span class="hm-val">148 / 6K</span>
             <span class="hm-lbl">Real SKY130 SPICE</span>
+            <span class="hm-val">148 / 6K</span>
           </div>
         </div>
       </section>
 
-      <!-- Right Column: Interactive 3D Tilt Two-Stage Miller OTA Card -->
-      <section class="hero-visual">
-        <div id="hero-card" class="hero-card">
-          <div class="hc-top">
-            <div>
-              <div class="hc-label">LIVE TOPOLOGY · SKY130 TWO-STAGE MILLER OTA</div>
-              <div class="hc-sub">8 Tunable Knobs · 4 Simultaneous Specs</div>
-            </div>
-            <span class="badge-pass">4 / 4 PASS</span>
+      <!-- 12-Column Workspace Overview -->
+      <div class="hero">
+        <!-- Left Column: Problem Summary, Actions & Module Directory -->
+        <section class="hero-copy" aria-labelledby="home-heading">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            SkyWater 130nm · tt · 27°C · 1.8V · C<sub>L</sub> = 5.0 pF
+          </div>
+          <h1 id="home-heading" class="hero-headline">
+            Analog sizing,<br />
+            <span class="text-amber">26.7% less power.</span>
+          </h1>
+          <p class="hero-sub">
+            Broad sampling hits <strong>0 / 3,000</strong> valid SKY130 OTAs. Using 20 LHS warmups and
+            5 Matérn-5/2 Gaussian Processes optimizing <code>cEI = EI × PoF</code>, ACL-BO discovers a
+            verified <strong>0.619 mW</strong> circuit within 200 evaluations—outperforming Random Search
+            by <strong>26.7%</strong> and Differential Evolution by <strong>21.2%</strong> with
+            <strong>5/5 seed reliability</strong>.
+          </p>
+
+          <div class="hero-ctas">
+            <button class="btn-primary magnetic" data-nav-tab="benchmarks" type="button">
+              <span>Explore ACL-BO Lab →</span>
+            </button>
+            <button class="btn-secondary magnetic" data-nav-tab="story" type="button">
+              <span>Read EL Report Story →</span>
+            </button>
+            <button id="home-ngspice-btn" class="btn-ghost" type="button">⚡ Run NGSPICE Simulation Demo</button>
           </div>
 
-          <!-- Interactive SVG Schematic with Animated Electron Packets -->
-          <div class="schematic-wrap">
-            <svg id="ota-schematic" viewBox="0 0 540 235" class="ota-svg" role="img" aria-label="Two-Stage Miller OTA Schematic">
-              <defs>
-                <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#FCA311" stop-opacity="0.25" />
-                  <stop offset="50%" stop-color="#FCA311" stop-opacity="0.95" />
-                  <stop offset="100%" stop-color="#FCA311" stop-opacity="0.25" />
-                </linearGradient>
-                <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="2.5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
+          <!-- Module Directory -->
+          <section class="portals-grid" aria-label="Lab Portals">
+            <button class="portal-card" data-nav-tab="story" type="button">
+              <div class="portal-row-head">
+                <span class="portal-num">01</span>
+                <h2>EL Story</h2>
+                <span class="portal-link">Open Story Rail →</span>
+              </div>
+              <p>Guided 4-step scrollytelling from the 0-in-3,000 analog wall to the 0.619 mW breakthrough.</p>
+            </button>
+            <button class="portal-card" data-nav-tab="benchmarks" type="button">
+              <div class="portal-row-head">
+                <span class="portal-num">02</span>
+                <h2>Benchmarks</h2>
+                <span class="portal-link">Launch 200-Try Race →</span>
+              </div>
+              <p>200-evaluation convergence race, Pareto frontier, and formal M1–M4 multi-seed metrics.</p>
+            </button>
+            <button class="portal-card" data-nav-tab="code" type="button">
+              <div class="portal-row-head">
+                <span class="portal-num">04</span>
+                <h2>Code &amp; Try It</h2>
+                <span class="portal-link">Open Live Playground →</span>
+              </div>
+              <p>Live 8-knob OTA simulator, 27-corner PVT matrix, and syntax-highlighted Python pipeline.</p>
+            </button>
+          </section>
+        </section>
 
-              <!-- VDD & VSS Rails -->
-              <line x1="28" y1="22" x2="512" y2="22" stroke="url(#railGrad)" stroke-width="2" />
-              <text x="32" y="15" class="svg-rail">VDD = 1.8V</text>
-              <line x1="28" y1="214" x2="512" y2="214" stroke="#334E7B" stroke-width="1.8" stroke-dasharray="4 3" />
-              <text x="32" y="229" class="svg-rail-muted">VSS = 0V</text>
-
-              <!-- Routing Wires -->
-              <path id="path-stage1" d="M 115 22 L 115 162 L 175 162 L 175 214" fill="none" stroke="#3A5683" stroke-width="1.8" />
-              <path id="path-signal" d="M 235 22 L 235 126 L 325 126 L 395 126 L 468 126" fill="none" stroke="#FCA311" stroke-width="2" stroke-opacity="0.7" />
-              <path id="path-stage2" d="M 395 22 L 395 214" fill="none" stroke="#3A5683" stroke-width="1.8" />
-              <path id="path-miller" d="M 235 92 L 312 92 L 395 92" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="3 2" />
-              <line x1="175" y1="162" x2="235" y2="162" stroke="#3A5683" stroke-width="1.8" />
-              <line x1="235" y1="126" x2="235" y2="162" stroke="#3A5683" stroke-width="1.8" />
-              <line x1="468" y1="126" x2="468" y2="214" stroke="#3A5683" stroke-width="1.8" />
-
-              <!-- Animated Electron Packets -->
-              <circle r="3.5" fill="#FCA311" filter="url(#glowAmber)">
-                <animateMotion dur="2.6s" repeatCount="indefinite" path="M 235 22 L 235 126 L 395 126 L 468 126" />
-              </circle>
-              <circle r="3" fill="#34D399" filter="url(#glowAmber)">
-                <animateMotion dur="2.2s" repeatCount="indefinite" path="M 395 92 L 235 92" />
-              </circle>
-              <circle r="3" fill="#60A5FA">
-                <animateMotion dur="3.1s" repeatCount="indefinite" path="M 115 22 L 115 162 L 175 162 L 175 214" />
-              </circle>
-              <circle r="3.2" fill="#FCA311" filter="url(#glowAmber)">
-                <animateMotion dur="2.0s" repeatCount="indefinite" path="M 395 22 L 395 214" />
-              </circle>
-
-              <!-- Interactive Transistor Blocks -->
-              <g class="ota-block" data-param="W34">
-                <rect x="86" y="42" width="178" height="34" rx="8" />
-                <text x="175" y="57" class="blk-title">M3–M4 Active Load</text>
-                <text x="175" y="70" class="blk-sub">W34 = 41.5 µm</text>
-              </g>
-
-              <g class="ota-block" data-param="W12">
-                <rect x="86" y="106" width="178" height="38" rx="8" />
-                <text x="175" y="122" class="blk-title">M1–M2 Diff Pair (Vin±)</text>
-                <text x="175" y="136" class="blk-sub">W12 = 44.5 µm · L = 0.35 µm</text>
-              </g>
-
-              <g class="ota-block" data-param="Ibias">
-                <rect x="112" y="168" width="126" height="34" rx="8" />
-                <text x="175" y="183" class="blk-title">M5 Tail / Ibias</text>
-                <text x="175" y="196" class="blk-sub">W5 = 20.5 µm · 60 µA</text>
-              </g>
-
-              <g class="ota-block ota-block-green" data-param="Cc">
-                <rect x="282" y="76" width="76" height="32" rx="7" />
-                <text x="320" y="90" class="blk-title">Miller Cc</text>
-                <text x="320" y="102" class="blk-sub">1.90 pF</text>
-              </g>
-
-              <g class="ota-block ota-block-amber" data-param="W6">
-                <rect x="348" y="42" width="96" height="36" rx="8" />
-                <text x="396" y="58" class="blk-title">Stage 2 M6</text>
-                <text x="396" y="71" class="blk-sub">W6 = 176 µm</text>
-              </g>
-
-              <g class="ota-block" data-param="W7">
-                <rect x="348" y="156" width="96" height="36" rx="8" />
-                <text x="396" y="172" class="blk-title">Bias Load M7</text>
-                <text x="396" y="185" class="blk-sub">W7 = 95 µm</text>
-              </g>
-
-              <!-- Output Load CL -->
-              <rect x="444" y="150" width="68" height="34" rx="7" fill="#111E36" stroke="#334E7B" />
-              <text x="478" y="165" class="blk-title">CL = 5 pF</text>
-              <text x="478" y="177" class="blk-sub">Vout</text>
-              <circle cx="468" cy="126" r="4" fill="#FCA311" />
-            </svg>
-          </div>
-
-          <!-- Live AC Small-Signal & cEI Surrogate Oscilloscope Strip -->
-          <div class="osc-strip">
-            <div class="osc-header">
-              <span class="mono-xs">CH1: AC Small-Signal · CH2: cEI Surrogate Acquisition</span>
-              <span class="mono-xs text-emerald">GBW 61.3 MHz · PM 61.4°</span>
+        <!-- Right Column: Static Two-Stage Miller OTA Schematic & Live Trace -->
+        <section class="hero-visual" aria-labelledby="home-topology-heading">
+          <div id="hero-card" class="hero-card">
+            <div class="hc-top">
+              <div>
+                <h2 id="home-topology-heading" class="hc-label">LIVE TOPOLOGY · SKY130 TWO-STAGE MILLER OTA</h2>
+                <div class="hc-sub">8 Tunable Knobs · 4 Simultaneous Specs</div>
+              </div>
+              <span class="badge-pass">4 / 4 PASS</span>
             </div>
-            <canvas id="hero-wave-canvas"></canvas>
-          </div>
 
-          <!-- Clickable Seed 20 Winner Pill -->
-          <button id="hero-winner-pill" class="winner-pill" type="button">
-            <div class="wp-left">
-              <span class="wp-badge">SEED 20 · RUN #86</span>
-              <span class="wp-power">0.619 mW</span>
-              <span class="wp-specs">Gain 63.4 dB · GBW 61.3 MHz · PM 61.4°</span>
+            <!-- Interactive SVG Schematic -->
+            <div class="schematic-wrap">
+              <svg id="ota-schematic" viewBox="0 0 540 235" class="ota-svg" role="img" aria-label="Two-Stage Miller OTA Schematic">
+                <defs>
+                  <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FCA311" stop-opacity="0.25" />
+                    <stop offset="50%" stop-color="#FCA311" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#FCA311" stop-opacity="0.25" />
+                  </linearGradient>
+                  <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- VDD & VSS Rails -->
+                <line x1="28" y1="22" x2="512" y2="22" stroke="url(#railGrad)" stroke-width="2" />
+                <text x="32" y="15" class="svg-rail">VDD = 1.8V</text>
+                <line x1="28" y1="214" x2="512" y2="214" stroke="#334E7B" stroke-width="1.8" stroke-dasharray="4 3" />
+                <text x="32" y="229" class="svg-rail-muted">VSS = 0V</text>
+
+                <!-- Routing Wires -->
+                <path id="path-stage1" d="M 115 22 L 115 162 L 175 162 L 175 214" fill="none" stroke="#3A5683" stroke-width="1.8" />
+                <path id="path-signal" d="M 235 22 L 235 126 L 325 126 L 395 126 L 468 126" fill="none" stroke="#FCA311" stroke-width="2" stroke-opacity="0.7" />
+                <path id="path-stage2" d="M 395 22 L 395 214" fill="none" stroke="#3A5683" stroke-width="1.8" />
+                <path id="path-miller" d="M 235 92 L 312 92 L 395 92" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="3 2" />
+                <line x1="175" y1="162" x2="235" y2="162" stroke="#3A5683" stroke-width="1.8" />
+                <line x1="235" y1="126" x2="235" y2="162" stroke="#3A5683" stroke-width="1.8" />
+                <line x1="468" y1="126" x2="468" y2="214" stroke="#3A5683" stroke-width="1.8" />
+
+                <!-- Animated Electron Packets -->
+                <circle r="3.5" fill="#FCA311" filter="url(#glowAmber)">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" path="M 235 22 L 235 126 L 395 126 L 468 126" />
+                </circle>
+                <circle r="3" fill="#34D399" filter="url(#glowAmber)">
+                  <animateMotion dur="2.2s" repeatCount="indefinite" path="M 395 92 L 235 92" />
+                </circle>
+                <circle r="3" fill="#60A5FA">
+                  <animateMotion dur="3.1s" repeatCount="indefinite" path="M 115 22 L 115 162 L 175 162 L 175 214" />
+                </circle>
+                <circle r="3.2" fill="#FCA311" filter="url(#glowAmber)">
+                  <animateMotion dur="2.0s" repeatCount="indefinite" path="M 395 22 L 395 214" />
+                </circle>
+
+                <!-- Interactive Transistor Blocks -->
+                <g class="ota-block" data-param="W34">
+                  <rect x="86" y="42" width="178" height="34" rx="8" />
+                  <text x="175" y="57" class="blk-title">M3–M4 Active Load</text>
+                  <text x="175" y="70" class="blk-sub">W34 = 41.5 µm</text>
+                </g>
+
+                <g class="ota-block" data-param="W12">
+                  <rect x="86" y="106" width="178" height="38" rx="8" />
+                  <text x="175" y="122" class="blk-title">M1–M2 Diff Pair (Vin±)</text>
+                  <text x="175" y="136" class="blk-sub">W12 = 44.5 µm · L = 0.35 µm</text>
+                </g>
+
+                <g class="ota-block" data-param="Ibias">
+                  <rect x="112" y="168" width="126" height="34" rx="8" />
+                  <text x="175" y="183" class="blk-title">M5 Tail / Ibias</text>
+                  <text x="175" y="196" class="blk-sub">W5 = 20.5 µm · 60 µA</text>
+                </g>
+
+                <g class="ota-block ota-block-green" data-param="Cc">
+                  <rect x="282" y="76" width="76" height="32" rx="7" />
+                  <text x="320" y="90" class="blk-title">Miller Cc</text>
+                  <text x="320" y="102" class="blk-sub">1.90 pF</text>
+                </g>
+
+                <g class="ota-block ota-block-amber" data-param="W6">
+                  <rect x="348" y="42" width="96" height="36" rx="8" />
+                  <text x="396" y="58" class="blk-title">Stage 2 M6</text>
+                  <text x="396" y="71" class="blk-sub">W6 = 176 µm</text>
+                </g>
+
+                <g class="ota-block" data-param="W7">
+                  <rect x="348" y="156" width="96" height="36" rx="8" />
+                  <text x="396" y="172" class="blk-title">Bias Load M7</text>
+                  <text x="396" y="185" class="blk-sub">W7 = 95 µm</text>
+                </g>
+
+                <!-- Output Load CL -->
+                <rect x="444" y="150" width="68" height="34" rx="7" fill="#111E36" stroke="#334E7B" />
+                <text x="478" y="165" class="blk-title">CL = 5 pF</text>
+                <text x="478" y="177" class="blk-sub">Vout</text>
+                <circle cx="468" cy="126" r="4" fill="#FCA311" />
+              </svg>
             </div>
-            <span class="wp-cta">Inspect 8 Knobs →</span>
-          </button>
-        </div>
-      </section>
+
+            <!-- Live AC Small-Signal & cEI Surrogate Oscilloscope Strip -->
+            <div class="osc-strip">
+              <div class="osc-header">
+                <span class="mono-xs">CH1: AC Small-Signal · CH2: cEI Surrogate Acquisition</span>
+                <span class="mono-xs text-emerald">GBW 61.3 MHz · PM 61.4°</span>
+              </div>
+              <canvas id="hero-wave-canvas"></canvas>
+            </div>
+
+            <!-- Clickable Seed 20 Winner Pill -->
+            <button id="hero-winner-pill" class="winner-pill" type="button">
+              <div class="wp-left">
+                <span class="wp-badge">SEED 20 · RUN #86</span>
+                <span class="wp-power">0.619 mW</span>
+                <span class="wp-specs">Gain 63.4 dB · GBW 61.3 MHz · PM 61.4°</span>
+              </div>
+              <span class="wp-cta">Inspect 8 Knobs →</span>
+            </button>
+          </div>
+        </section>
+      </div>
     </main>
-
-    <!-- 3 Navigation Portal Cards -->
-    <section class="portals-grid" aria-label="Lab Portals">
-      <button class="portal-card" data-nav-tab="story">
-        <span class="portal-num">01</span>
-        <h3>EL Story</h3>
-        <p>Guided 4-step scrollytelling from the 0-in-3,000 analog wall to the 0.619 mW breakthrough.</p>
-        <span class="portal-link">Open Story Rail →</span>
-      </button>
-      <button class="portal-card" data-nav-tab="benchmarks">
-        <span class="portal-num">02</span>
-        <h3>Benchmarks</h3>
-        <p>200-evaluation convergence race, Pareto frontier, and formal M1–M4 multi-seed metrics.</p>
-        <span class="portal-link">Launch 200-Try Race →</span>
-      </button>
-      <button class="portal-card" data-nav-tab="code">
-        <span class="portal-num">04</span>
-        <h3>Code &amp; Try It</h3>
-        <p>Live 8-knob OTA simulator, 27-corner PVT matrix, and syntax-highlighted Python pipeline.</p>
-        <span class="portal-link">Open Live Playground →</span>
-      </button>
-    </section>
-    <div style="margin-top:14px; display:flex; justify-content:center;">
-  <button id="home-ngspice-btn" class="btn-amber-sm" type="button">⚡ Run NGSPICE Simulation Demo</button>
-</div>
   </div>
 
   <!-- ==================== VIEW 2: EXPLORE ACL-BO LAB ==================== -->
   <div id="explore-view" class="explore-view hidden">
-    <nav class="subnav">
+    <header class="subnav">
       <div class="subnav-inner">
         <button id="back-home-btn" class="brand-lockup brand-btn" type="button" title="Back to Home">
-          <span class="brand-dot"></span>
+          <span class="brand-dot" aria-hidden="true"></span>
           <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
         </button>
 
-        <!-- Gliding Segmented Pill Switcher -->
-        <div class="tab-switcher" role="tablist">
-          <div id="tab-glider" class="tab-glider"></div>
-          <button id="global-ngspice-btn" class="btn-ghost-sm" type="button">⚡ Run NGSPICE</button>
-          <button class="tab-btn active" data-tab="story" role="tab">01 EL Story</button>
-          <button class="tab-btn" data-tab="benchmarks" role="tab">02 Benchmarks</button>
-          <button class="tab-btn" data-tab="library" role="tab">03 6K Library</button>
-          <button class="tab-btn" data-tab="code" role="tab">04 Code &amp; Try It</button>
-        </div>
+        <!-- Workspace View Switcher -->
+        <nav class="tab-switcher" aria-label="Workspace views">
+          <div id="tab-glider" class="tab-glider" aria-hidden="true"></div>
+          <button class="tab-btn active" data-tab="story" type="button">01 EL Story</button>
+          <button class="tab-btn" data-tab="benchmarks" type="button">02 Benchmarks</button>
+          <button class="tab-btn" data-tab="library" type="button">03 6K Library</button>
+          <button class="tab-btn" data-tab="code" type="button">04 Code &amp; Try It</button>
+        </nav>
 
         <div class="subnav-controls">
-          <label class="seed-select-wrap">
+          <label class="seed-select-wrap" for="global-seed-select">
             <span class="mono-xs">Seed</span>
             <select id="global-seed-select" class="select-dark">
               <option value="all">All (5-Seed Mean)</option>
@@ -257,17 +268,16 @@
               <option value="50">Seed 50</option>
             </select>
           </label>
-          <button id="global-ngspice-btn" class="btn-ghost-sm" type="button">⚡ Run NGSPICE</button>
+          <button id="global-ngspice-btn" class="btn-ghost" type="button">⚡ Run NGSPICE</button>
           <button id="global-inspector-btn" class="btn-amber-sm" type="button">Inspector</button>
         </div>
       </div>
-    </nav>
+    </header>
 
     <main class="explore-main">
-      <!-- ==================== TAB 01: EL STORY ==================== -->
+      <!-- ==================== TAB 01: EL STORY (STAGE 2 SCOPE) ==================== -->
       <section id="tab-story" class="tab-panel">
         <div class="scrolly-layout">
-          <!-- Left Column: Guided Story Rail -->
           <div class="scrolly-steps">
             <article class="story-card active" data-step="0">
               <div class="step-kicker">STEP 01 · GAP 1 — SAMPLE EFFICIENCY</div>
@@ -344,7 +354,6 @@
             </article>
           </div>
 
-          <!-- Right Column: Sticky Visual Canvas Stage -->
           <aside class="scrolly-sticky">
             <div class="stage-card">
               <div class="stage-header">
@@ -386,7 +395,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 02: BENCHMARKS ==================== -->
+      <!-- ==================== TAB 02: BENCHMARKS (STAGE 2 SCOPE) ==================== -->
       <section id="tab-benchmarks" class="tab-panel hidden">
         <div class="section-intro">
           <div>
@@ -402,7 +411,6 @@
           </div>
         </div>
 
-        <!-- Bento KPI Grid -->
         <div class="kpi-grid-4">
           <div class="kpi-card highlight-amber">
             <span class="kpi-label">Best Circuit Power (ACL-BO)</span>
@@ -429,7 +437,6 @@
           </div>
         </div>
 
-        <!-- Convergence Race Chart -->
         <div class="panel-card">
           <div class="panel-head">
             <div>
@@ -448,7 +455,6 @@
           </div>
         </div>
 
-        <!-- Two-Column Pareto & Verified Quick List -->
         <div class="grid-2-asym">
           <div class="panel-card">
             <div class="panel-head">
@@ -479,7 +485,6 @@
           </div>
         </div>
 
-        <!-- Formal M1-M4 Benchmark Table -->
         <div class="panel-card">
           <div class="panel-head">
             <div>
@@ -506,7 +511,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 03: 6K LIBRARY ==================== -->
+      <!-- ==================== TAB 03: 6K LIBRARY (STAGE 2 SCOPE) ==================== -->
       <section id="tab-library" class="tab-panel hidden">
         <div class="section-intro">
           <div>
@@ -538,7 +543,6 @@
           </div>
         </div>
 
-        <!-- SKY130 Design Space Scatter -->
         <div class="panel-card">
           <div class="panel-head">
             <div>
@@ -559,7 +563,6 @@
           </div>
         </div>
 
-        <!-- Filterable & Sortable Table -->
         <div class="panel-card">
           <div class="panel-head">
             <div class="inline-controls">
@@ -599,36 +602,50 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 04: CODE & TRY IT ==================== -->
-      <section id="tab-code" class="tab-panel hidden">
-        <!-- Live 8-Knob OTA Playground -->
-        <div class="panel-card">
-          <div class="panel-head">
-            <div>
+      <!-- ==================== TAB 04: CODE & TRY IT (STAGE 1) ==================== -->
+      <section id="tab-code" class="tab-panel hidden" aria-labelledby="pg-heading">
+        <div class="workbench-layout">
+          <!-- Left Sticky Control Rail: Inputs, Presets & Primary Action Footer -->
+          <aside class="wb-rail" aria-label="OTA sizing parameters">
+            <div class="wb-rail-head">
               <span class="mono-xs text-amber">LIVE ANALYTICAL SURROGATE · MOCK_SPICE.PY ENGINE</span>
-              <h3>8-Knob Two-Stage Miller OTA Playground</h3>
+              <h1 id="pg-heading" class="wb-title">8-Knob Two-Stage Miller OTA Playground</h1>
             </div>
-            <div class="inline-controls">
+
+            <fieldset class="wb-fieldset">
+              <legend class="mono-xs text-muted">Presets</legend>
+              <div class="wb-preset-row">
+                <button id="pg-load-winner" class="btn-ghost" type="button">Load ACL-BO Winner</button>
+                <button id="pg-load-spice" class="btn-ghost" type="button">Best SPICE (0.848 mW)</button>
+                <button id="pg-random" class="btn-ghost" type="button">Random Guess</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="wb-fieldset">
+              <legend class="mono-xs text-muted">Design Variables</legend>
+              <div id="pg-sliders" class="sliders-grid"></div>
+            </fieldset>
+
+            <div class="wb-rail-footer">
               <button id="pg-ngspice-btn" class="btn-amber-sm" type="button">⚡ Run NGSPICE</button>
-              <button id="pg-load-winner" class="btn-amber-sm" type="button">Load ACL-BO Winner</button>
-              <button id="pg-load-spice" class="btn-ghost" type="button">Best SPICE (0.848 mW)</button>
-              <button id="pg-random" class="btn-ghost" type="button">Random Guess</button>
               <button id="pg-inspect-btn" class="btn-ghost" type="button">Inspect →</button>
             </div>
-          </div>
+          </aside>
 
-          <div id="pg-verdict" class="verdict-banner pass">
-            <div>
-              <strong id="pg-verdict-title">PASS — ALL 4 SKY130 SPECS SATISFIED</strong>
-              <span id="pg-verdict-sub" class="mono-xs">Nominal tt · 27°C · VDD = 1.8V · CL = 5.0 pF</span>
-            </div>
-            <span id="pg-verdict-badge" class="badge-pass">4 / 4 PASS</span>
-          </div>
+          <!-- Right Fluid Results Canvas -->
+          <div class="wb-canvas">
+            <!-- Summary / KPI Strip & AC Analysis -->
+            <section class="wb-section" aria-label="Live electrical specifications and Bode response">
+              <div id="pg-verdict" class="verdict-banner pass" aria-live="polite">
+                <div>
+                  <strong id="pg-verdict-title">PASS — ALL 4 SKY130 SPECS SATISFIED</strong>
+                  <span id="pg-verdict-sub" class="mono-xs">Nominal tt · 27°C · VDD = 1.8V · CL = 5.0 pF</span>
+                </div>
+                <span id="pg-verdict-badge" class="badge-pass">4 / 4 PASS</span>
+              </div>
 
-          <div class="playground-grid">
-            <div id="pg-sliders" class="sliders-grid"></div>
-            <div class="pg-output-col">
-              <div id="pg-spec-cards" class="spec-cards-4"></div>
+              <div id="pg-spec-cards" class="spec-cards-4" aria-live="polite"></div>
+
               <div class="bode-card">
                 <div class="osc-header">
                   <span class="mono-xs">Live Open-Loop Bode Response (Magnitude dB &amp; Phase)</span>
@@ -636,101 +653,122 @@
                 </div>
                 <canvas id="pg-bode-canvas"></canvas>
               </div>
-            </div>
-          </div>
-        </div>
-<!-- Interactive NGSPICE Simulation Runner (Website Walkthrough + VS Code Bridge) -->
-          <section id="ngspice-runner-card" class="panel-card">
-            <div class="card-head">
-              <div>
-                <div class="mono-xs text-amber">LIVE SPICE NETLIST &amp; SIMULATION RUNNER</div>
-                <h3>Run NGSPICE Simulation (Website Walkthrough or VS Code Bridge)</h3>
+            </section>
+
+            <!-- Interactive NGSPICE Simulation Runner -->
+            <section id="ngspice-runner-card" class="panel-card" aria-labelledby="ng-runner-heading">
+              <div class="panel-head">
+                <div>
+                  <div class="mono-xs text-amber">LIVE SPICE NETLIST &amp; SIMULATION RUNNER</div>
+                  <h2 id="ng-runner-heading">Run NGSPICE Simulation (Website Walkthrough or VS Code Bridge)</h2>
+                </div>
+                <div class="ng-head-right">
+                  <span id="ng-bridge-status" class="ng-badge-warn" aria-live="polite">CHECKING LOCAL BRIDGE...</span>
+                  <button id="ng-check-bridge" class="btn-ghost" type="button">Ping VS Code</button>
+                </div>
               </div>
-              <div class="ng-head-right">
-                <span id="ng-bridge-status" class="ng-badge-warn">CHECKING LOCAL BRIDGE...</span>
-                <button id="ng-check-bridge" class="btn-ghost-sm" type="button">Ping VS Code</button>
+
+              <div class="ng-toolbar">
+                <label class="ng-select-wrap" for="ng-corner">
+                  <span>Corner</span>
+                  <select id="ng-corner">
+                    <option value="tt" selected>TT (Typical)</option>
+                    <option value="ss">SS (Slow)</option>
+                    <option value="ff">FF (Fast)</option>
+                  </select>
+                </label>
+                <label class="ng-select-wrap" for="ng-temp">
+                  <span>Temp</span>
+                  <select id="ng-temp">
+                    <option value="-40">-40 °C</option>
+                    <option value="27" selected>27 °C</option>
+                    <option value="125">125 °C</option>
+                  </select>
+                </label>
+                <label class="ng-select-wrap" for="ng-vdd">
+                  <span>VDD</span>
+                  <select id="ng-vdd">
+                    <option value="1.62">1.62 V</option>
+                    <option value="1.80" selected>1.80 V</option>
+                    <option value="1.98">1.98 V</option>
+                  </select>
+                </label>
+                <button id="ng-run-btn" class="btn-amber-sm" type="button">▶ Run NGSPICE Simulation</button>
+                <button id="ng-download-cir" class="btn-ghost" type="button">↓ Download .cir</button>
+                <button id="ng-copy-cmd" class="btn-ghost" type="button">Copy ngspice -b Cmd</button>
               </div>
-            </div>
 
-            <div class="ng-toolbar">
-              <label class="ng-select-wrap">
-                <span>Corner</span>
-                <select id="ng-corner">
-                  <option value="tt" selected>TT (Typical)</option>
-                  <option value="ss">SS (Slow)</option>
-                  <option value="ff">FF (Fast)</option>
-                </select>
-              </label>
-              <label class="ng-select-wrap">
-                <span>Temp</span>
-                <select id="ng-temp">
-                  <option value="-40">-40 °C</option>
-                  <option value="27" selected>27 °C</option>
-                  <option value="125">125 °C</option>
-                </select>
-              </label>
-              <label class="ng-select-wrap">
-                <span>VDD</span>
-                <select id="ng-vdd">
-                  <option value="1.62">1.62 V</option>
-                  <option value="1.80" selected>1.80 V</option>
-                  <option value="1.98">1.98 V</option>
-                </select>
-              </label>
-              <button id="ng-run-btn" class="btn-amber-sm" type="button">▶ Run NGSPICE Simulation</button>
-              <button id="ng-download-cir" class="btn-ghost-sm" type="button">↓ Download .cir</button>
-              <button id="ng-copy-cmd" class="btn-ghost-sm" type="button">Copy ngspice -b Cmd</button>
-            </div>
+              <div id="ng-metrics-strip" class="ng-metrics-strip" aria-live="polite"></div>
 
-            <div id="ng-metrics-strip" class="ng-metrics-strip"></div>
-
-            <div class="ng-split-grid">
+              <!-- Execution Console Visible by Default (Bounded ~200px) -->
               <div class="ng-pane">
-                <div class="ng-pane-bar"><span>sky130_ota.cir (Live Parameterized Netlist)</span><span class="text-muted">Auto-synced to 8 knobs</span></div>
-                <pre id="ng-netlist-pre" class="ng-pre"></pre>
-              </div>
-              <div class="ng-pane">
-                <div class="ng-pane-bar"><span>NGSPICE Execution Console</span><span class="text-muted">op · ac dec 40 1 1e9 · meas</span></div>
-                <pre id="ng-console" class="ng-pre ng-console-pre">Click "▶ Run NGSPICE Simulation" to trace how ngspice -b evaluates this circuit.
+                <div class="ng-pane-bar">
+                  <span>NGSPICE Execution Console</span>
+                  <span class="text-muted">op · ac dec 40 1 1e9 · meas</span>
+                </div>
+                <pre id="ng-console" class="ng-pre ng-console-pre" aria-live="polite">Click "▶ Run NGSPICE Simulation" to trace how ngspice -b evaluates this circuit.
 For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code Terminal.</pre>
               </div>
-            </div>
-          </section>
-        <!-- Gap 2 Preview: 27-Corner PVT Matrix -->
-        <div class="panel-card">
-          <div class="panel-head">
-            <div>
-              <span class="mono-xs text-amber">GAP 2 PREVIEW · PVT_SWEEPER.PY</span>
-              <h3>27-Corner PVT Robustness Matrix (tt / ss / ff × -40°C / 27°C / 125°C × ±10% VDD)</h3>
-            </div>
-            <div id="pvt-summary-badge" class="badge-pass">Nominal Highlighted</div>
-          </div>
-          <div id="pvt-matrix-grid" class="pvt-grid"></div>
-          <div id="pvt-detail-bar" class="pvt-detail mono-xs">
-            Click any corner tile above to inspect corner-specific Gain, GBW, Phase Margin, and Power.
-          </div>
-        </div>
 
-        <!-- Complete 6-File Python Source Code Viewer -->
-        <div class="panel-card">
-          <div class="panel-head">
-            <div>
-              <span class="mono-xs text-amber">COMPLETE PYTHON PIPELINE · 6 SCRIPTS</span>
-              <h3>Source Code Viewer</h3>
-            </div>
-            <button id="copy-source-btn" class="btn-amber-sm" type="button">Copy Active File</button>
-          </div>
-          <div id="code-file-tabs" class="code-tabs"></div>
-          <div id="code-explanation" class="code-explain"></div>
-          <div class="code-viewer-wrap">
-            <pre id="code-pre" class="code-pre"><code id="code-block"></code></pre>
+              <!-- Parameterized .cir Netlist Collapsed by Default -->
+              <details class="wb-sub-disclosure">
+                <summary class="ng-pane-bar wb-sub-summary">
+                  <span>sky130_ota.cir (Live Parameterized Netlist)</span>
+                  <span class="text-muted">Auto-synced to 8 knobs</span>
+                </summary>
+                <div class="ng-pane ng-netlist-pane">
+                  <pre id="ng-netlist-pre" class="ng-pre"></pre>
+                </div>
+              </details>
+            </section>
+
+            <!-- Gap 2 Preview: 27-Corner PVT Matrix (OPEN by default per B.1) -->
+            <section aria-labelledby="pvt-heading">
+              <details class="panel-card wb-disclosure" open>
+                <summary class="wb-disclosure-summary">
+                  <div class="wb-summary-title">
+                    <span class="mono-xs text-amber">GAP 2 PREVIEW · PVT_SWEEPER.PY</span>
+                    <h2 id="pvt-heading">27-Corner PVT Robustness Matrix (tt / ss / ff × -40°C / 27°C / 125°C × ±10% VDD)</h2>
+                  </div>
+                  <div id="pvt-summary-badge" class="badge-pass">Nominal Highlighted</div>
+                </summary>
+                <div class="wb-disclosure-body">
+                  <div id="pvt-matrix-grid" class="pvt-grid"></div>
+                  <div id="pvt-detail-bar" class="pvt-detail mono-xs" aria-live="polite">
+                    Click any corner tile above to inspect corner-specific Gain, GBW, Phase Margin, and Power.
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <!-- Complete 6-File Python Source Code Viewer (COLLAPSED by default per B.1) -->
+            <section aria-labelledby="source-heading">
+              <details class="panel-card wb-disclosure">
+                <summary class="wb-disclosure-summary">
+                  <div class="wb-summary-title">
+                    <span class="mono-xs text-amber">COMPLETE PYTHON PIPELINE · 6 SCRIPTS</span>
+                    <h2 id="source-heading">Source Code Viewer</h2>
+                  </div>
+                </summary>
+                <div class="wb-disclosure-body">
+                  <div class="wb-source-toolbar">
+                    <div id="code-file-tabs" class="code-tabs"></div>
+                    <button id="copy-source-btn" class="btn-amber-sm" type="button">Copy Active File</button>
+                  </div>
+                  <div id="code-explanation" class="code-explain"></div>
+                  <div class="code-viewer-wrap">
+                    <pre id="code-pre" class="code-pre"><code id="code-block"></code></pre>
+                  </div>
+                </div>
+              </details>
+            </section>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== SLIDE-OVER CIRCUIT INSPECTOR DRAWER ==================== -->
+  <!-- ==================== SLIDE-OVER CIRCUIT INSPECTOR DRAWER (STAGE 2 SCOPE) ==================== -->
   <div id="inspector-backdrop" class="drawer-backdrop hidden"></div>
   <aside id="inspector-drawer" class="inspector-drawer" aria-hidden="true">
     <div class="drawer-head">
