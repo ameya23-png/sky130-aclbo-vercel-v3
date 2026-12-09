@@ -473,16 +473,26 @@ button {
   gap: 26px;
   align-items: start;
 }
-.scrolly-steps { display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px; }
+.scrolly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18vh;
+  padding-top: 4vh;
+  padding-bottom: 44vh;
+}
 
 .story-card {
+  min-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 28px;
   cursor: pointer;
-  opacity: 0.68;
-  transition: opacity 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  opacity: 0.48;
+  transition: opacity 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .story-card:hover { opacity: 0.92; }
 .story-card.active {
