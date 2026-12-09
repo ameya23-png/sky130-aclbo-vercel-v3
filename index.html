@@ -10,97 +10,97 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ==================== HOME VIEW ==================== -->
-  <section id="home-view" class="home-view active">
+  <!-- ==================== VIEW 1: HOME ==================== -->
+  <div id="home-view" class="home-view">
     <canvas id="bg-circuit-canvas" aria-hidden="true"></canvas>
 
-    <!-- Top Navigation Bar -->
     <header class="home-header">
-      <div class="brand-lockup">
-        <span class="brand-dot"></span>
-        <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
-        <span class="brand-tag">130nm Two-Stage Miller OTA</span>
+      <div class="home-header-inner">
+        <div class="brand-lockup">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
+          <span class="brand-tag">130nm Two-Stage Miller OTA</span>
+        </div>
+        <nav class="header-actions" aria-label="Overview quick navigation">
+          <button class="btn-ghost" data-nav-tab="story" type="button">01 EL Story</button>
+          <button class="btn-ghost" data-nav-tab="benchmarks" type="button">02 Benchmarks</button>
+          <button class="btn-amber-sm" data-nav-tab="code" type="button">Explore ACL-BO Lab &rarr;</button>
+        </nav>
       </div>
-      <nav class="home-nav">
-        <button class="nav-pill" data-nav-tab="story">01 EL Story</button>
-        <button class="nav-pill" data-nav-tab="benchmarks">02 Benchmarks</button>
-        <button class="nav-pill nav-pill-primary" data-nav-tab="playground">Explore ACL-BO Lab &rarr;</button>
-      </nav>
     </header>
 
-    <!-- Main Single-Column Editorial Content -->
     <main class="home-main">
-      <div class="hero-copy">
+      <section class="hero-copy" aria-labelledby="home-heading">
         <div class="eyebrow-pill">
-          <span class="pulse-dot"></span>
+          <span class="pulse-dot" aria-hidden="true"></span>
           SkyWater 130nm &middot; Two-Stage Miller OTA Sizing Lab
         </div>
 
-        <h1 class="hero-headline">
+        <h1 id="home-heading" class="hero-headline">
           Practical analog sizing,<br />
           <span class="text-amber">without the guesswork.</span>
         </h1>
 
-        <p class="hero-subcopy">
-          Designing a SkyWater 130nm operational amplifier means balancing gain, bandwidth, phase margin, and power&mdash;where adjusting one transistor size shifts every other spec. We built this lab to help students and circuit designers explore those trade-offs interactively, compare optimization approaches side by side, and test real SKY130 netlists in NGSPICE without tedious manual trial-and-error.
+        <p class="hero-sub">
+          Sizing an operational amplifier in SkyWater 130nm means balancing gain, bandwidth, phase margin,
+          and power at the same time&mdash;where nudging one transistor width shifts every other specification.
+          We built this website to help students and circuit designers explore those trade-offs interactively,
+          compare optimization algorithms side by side, and test parameterized SKY130 netlists in NGSPICE
+          without tedious manual trial-and-error.
         </p>
 
         <div class="hero-ctas">
-          <button class="btn-amber btn-lg" data-nav-tab="playground">
-            Explore ACL-BO Lab <span class="arrow">&rarr;</span>
+          <button class="btn-primary" data-nav-tab="code" type="button">
+            <span>Explore ACL-BO Lab &rarr;</span>
           </button>
-          <button class="btn-ghost btn-lg" data-nav-tab="story">
-            Read EL Report Story &rarr;
+          <button class="btn-secondary" data-nav-tab="story" type="button">
+            <span>Read EL Report Story &rarr;</span>
           </button>
+          <button id="home-ngspice-btn" class="btn-ghost" type="button">Run NGSPICE Simulation Demo</button>
         </div>
 
-        <div class="hero-secondary-action">
-          <button class="btn-ghost btn-sm ngspice-trigger-btn" id="home-ngspice-btn">
-            &#9889; Run NGSPICE Simulation Demo
+        <!-- Clean 3-Row Module Directory -->
+        <section class="portals-grid" aria-label="Lab Portals">
+          <button class="portal-card" data-nav-tab="story" type="button">
+            <div class="portal-row-head">
+              <span class="portal-num">01</span>
+              <h2>EL Story</h2>
+              <span class="portal-link">Open Story Rail &rarr;</span>
+            </div>
+            <p>Walk through the analog sizing bottleneck, constraint trade-offs, and our optimization workflow step by step.</p>
           </button>
-        </div>
-      </div>
 
-      <!-- Clean 3-Row Module Directory -->
-      <section class="portals-grid" aria-label="Lab Modules">
-        <article class="portal-card" data-nav-tab="story">
-          <div class="portal-top">
-            <span class="portal-num">01</span>
-            <span class="portal-link">Open Story Rail &rarr;</span>
-          </div>
-          <h3>EL Story</h3>
-          <p>Walk through the analog sizing bottleneck, constraint trade-offs, and our optimization workflow step by step.</p>
-        </article>
+          <button class="portal-card" data-nav-tab="benchmarks" type="button">
+            <div class="portal-row-head">
+              <span class="portal-num">02</span>
+              <h2>Benchmarks</h2>
+              <span class="portal-link">Launch 200-Try Race &rarr;</span>
+            </div>
+            <p>Compare convergence curves, Pareto trade-offs, and multi-seed metrics across optimization methods.</p>
+          </button>
 
-        <article class="portal-card" data-nav-tab="benchmarks">
-          <div class="portal-top">
-            <span class="portal-num">02</span>
-            <span class="portal-link">Launch 200-Try Race &rarr;</span>
-          </div>
-          <h3>Benchmarks</h3>
-          <p>Compare convergence curves, Pareto trade-offs, and multi-seed metrics across optimization methods.</p>
-        </article>
-
-        <article class="portal-card" data-nav-tab="playground">
-          <div class="portal-top">
-            <span class="portal-num">04</span>
-            <span class="portal-link">Open Live Playground &rarr;</span>
-          </div>
-          <h3>Code &amp; Try It</h3>
-          <p>Tune all 8 transistor sizing knobs live, inspect corner behavior, and run NGSPICE simulations.</p>
-        </article>
+          <button class="portal-card" data-nav-tab="code" type="button">
+            <div class="portal-row-head">
+              <span class="portal-num">04</span>
+              <h2>Code &amp; Try It</h2>
+              <span class="portal-link">Open Live Playground &rarr;</span>
+            </div>
+            <p>Tune all 8 transistor sizing knobs live, inspect 27-corner PVT behavior, and run NGSPICE simulations.</p>
+          </button>
+        </section>
       </section>
     </main>
 
-    <!-- Hidden bindings kept off-screen so app.js initializes cleanly without errors -->
+    <!-- Off-screen stubs kept so app.js DOM bindings initialize without errors -->
     <div class="sr-hidden-bindings" aria-hidden="true">
       <div id="hero-card">
-        <svg id="ota-schematic" viewBox="0 0 540 310"></svg>
+        <svg id="ota-schematic" viewBox="0 0 540 235"></svg>
         <canvas id="hero-wave-canvas"></canvas>
-        <div id="hero-winner-pill"></div>
+        <button id="hero-winner-pill" type="button"></button>
       </div>
     </div>
-  </section>
+  </div>
+
   <!-- ==================== VIEW 2: EXPLORE ACL-BO LAB ==================== -->
   <div id="explore-view" class="explore-view hidden">
     <header class="subnav">
@@ -131,14 +131,14 @@
               <option value="50">Seed 50</option>
             </select>
           </label>
-          <button id="global-ngspice-btn" class="btn-ghost" type="button">⚡ Run NGSPICE</button>
+          <button id="global-ngspice-btn" class="btn-ghost" type="button">Run NGSPICE</button>
           <button id="global-inspector-btn" class="btn-amber-sm" type="button">Inspector</button>
         </div>
       </div>
     </header>
 
     <main class="explore-main">
-      <!-- ==================== TAB 01: EL STORY (STAGE 2 SCOPE) ==================== -->
+      <!-- ==================== TAB 01: EL STORY ==================== -->
       <section id="tab-story" class="tab-panel">
         <div class="scrolly-layout">
           <div class="scrolly-steps">
@@ -258,7 +258,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 02: BENCHMARKS (STAGE 2 SCOPE) ==================== -->
+      <!-- ==================== TAB 02: BENCHMARKS ==================== -->
       <section id="tab-benchmarks" class="tab-panel hidden">
         <div class="section-intro">
           <div>
@@ -374,7 +374,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 03: 6K LIBRARY (STAGE 2 SCOPE) ==================== -->
+      <!-- ==================== TAB 03: 6K LIBRARY ==================== -->
       <section id="tab-library" class="tab-panel hidden">
         <div class="section-intro">
           <div>
@@ -465,7 +465,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 04: CODE & TRY IT (STAGE 1) ==================== -->
+      <!-- ==================== TAB 04: CODE & TRY IT (CONTROL RAIL + RESULTS CANVAS) ==================== -->
       <section id="tab-code" class="tab-panel hidden" aria-labelledby="pg-heading">
         <div class="workbench-layout">
           <!-- Left Sticky Control Rail: Inputs, Presets & Primary Action Footer -->
@@ -490,14 +490,13 @@
             </fieldset>
 
             <div class="wb-rail-footer">
-              <button id="pg-ngspice-btn" class="btn-amber-sm" type="button">⚡ Run NGSPICE</button>
-              <button id="pg-inspect-btn" class="btn-ghost" type="button">Inspect →</button>
+              <button id="pg-ngspice-btn" class="btn-amber-sm" type="button">Run NGSPICE</button>
+              <button id="pg-inspect-btn" class="btn-ghost" type="button">Inspect &rarr;</button>
             </div>
           </aside>
 
           <!-- Right Fluid Results Canvas -->
           <div class="wb-canvas">
-            <!-- Summary / KPI Strip & AC Analysis -->
             <section class="wb-section" aria-label="Live electrical specifications and Bode response">
               <div id="pg-verdict" class="verdict-banner pass" aria-live="polite">
                 <div>
@@ -563,17 +562,15 @@
 
               <div id="ng-metrics-strip" class="ng-metrics-strip" aria-live="polite"></div>
 
-              <!-- Execution Console Visible by Default (Bounded ~200px) -->
               <div class="ng-pane">
                 <div class="ng-pane-bar">
                   <span>NGSPICE Execution Console</span>
                   <span class="text-muted">op · ac dec 40 1 1e9 · meas</span>
                 </div>
                 <pre id="ng-console" class="ng-pre ng-console-pre" aria-live="polite">Click "▶ Run NGSPICE Simulation" to trace how ngspice -b evaluates this circuit.
-For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code Terminal.</pre>
+For live local SKY130 SPICE execution, run "python spice_server.py" in VS Code Terminal.</pre>
               </div>
 
-              <!-- Parameterized .cir Netlist Collapsed by Default -->
               <details class="wb-sub-disclosure">
                 <summary class="ng-pane-bar wb-sub-summary">
                   <span>sky130_ota.cir (Live Parameterized Netlist)</span>
@@ -585,7 +582,7 @@ For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code
               </details>
             </section>
 
-            <!-- Gap 2 Preview: 27-Corner PVT Matrix (OPEN by default per B.1) -->
+            <!-- Gap 2 Preview: 27-Corner PVT Matrix (OPEN by default) -->
             <section aria-labelledby="pvt-heading">
               <details class="panel-card wb-disclosure" open>
                 <summary class="wb-disclosure-summary">
@@ -604,7 +601,7 @@ For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code
               </details>
             </section>
 
-            <!-- Complete 6-File Python Source Code Viewer (COLLAPSED by default per B.1) -->
+            <!-- Complete 6-File Python Source Code Viewer (COLLAPSED by default) -->
             <section aria-labelledby="source-heading">
               <details class="panel-card wb-disclosure">
                 <summary class="wb-disclosure-summary">
@@ -631,7 +628,7 @@ For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code
     </main>
   </div>
 
-  <!-- ==================== SLIDE-OVER CIRCUIT INSPECTOR DRAWER (STAGE 2 SCOPE) ==================== -->
+  <!-- ==================== SLIDE-OVER CIRCUIT INSPECTOR DRAWER ==================== -->
   <div id="inspector-backdrop" class="drawer-backdrop hidden"></div>
   <aside id="inspector-drawer" class="inspector-drawer" aria-hidden="true">
     <div class="drawer-head">
@@ -651,7 +648,7 @@ For live local SKY130 SPICE execution, run "python ngspice_server.py" in VS Code
     </div>
 
     <div class="drawer-foot">
-      <button id="insp-ngspice-btn" class="btn-ghost" type="button">⚡ Run in NGSPICE</button>
+      <button id="insp-ngspice-btn" class="btn-ghost" type="button">Run in NGSPICE</button>
       <button id="insp-copy-btn" class="btn-secondary" type="button">Copy 8-Param Vector</button>
       <button id="insp-try-btn" class="btn-primary" type="button">Try in Playground →</button>
     </div>
