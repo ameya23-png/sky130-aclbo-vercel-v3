@@ -10,234 +10,97 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ==================== VIEW 1: HOME (STAGE 1) ==================== -->
-  <div id="home-view" class="home-view">
+  <!-- ==================== HOME VIEW ==================== -->
+  <section id="home-view" class="home-view active">
     <canvas id="bg-circuit-canvas" aria-hidden="true"></canvas>
 
+    <!-- Top Navigation Bar -->
     <header class="home-header">
-      <div class="home-header-inner">
-        <div class="brand-lockup">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
-          <span class="brand-tag">130nm Two-Stage Miller OTA</span>
-        </div>
-        <nav class="header-actions" aria-label="Overview quick navigation">
-          <button class="btn-ghost" data-nav-tab="story" type="button">01 EL Story</button>
-          <button class="btn-ghost" data-nav-tab="benchmarks" type="button">02 Benchmarks</button>
-          <button class="btn-amber-sm magnetic" data-nav-tab="story" type="button">Explore ACL-BO Lab →</button>
-        </nav>
+      <div class="brand-lockup">
+        <span class="brand-dot"></span>
+        <span class="brand-title">ACL-BO <span class="brand-sep">/</span> SKY130</span>
+        <span class="brand-tag">130nm Two-Stage Miller OTA</span>
       </div>
+      <nav class="home-nav">
+        <button class="nav-pill" data-nav-tab="story">01 EL Story</button>
+        <button class="nav-pill" data-nav-tab="benchmarks">02 Benchmarks</button>
+        <button class="nav-pill nav-pill-primary" data-nav-tab="playground">Explore ACL-BO Lab &rarr;</button>
+      </nav>
     </header>
 
+    <!-- Main Single-Column Editorial Content -->
     <main class="home-main">
-      <!-- Above-the-Fold Headline KPI Strip -->
-      <section class="home-kpi-section" aria-label="Headline optimization metrics">
-        <div class="hero-metrics-strip">
-          <div class="hero-metric">
-            <span class="hm-lbl">Seed 20 #86 Winner</span>
-            <span class="hm-val text-amber">0.619 mW</span>
-          </div>
-          <div class="hero-metric">
-            <span class="hm-lbl">Power vs. Random</span>
-            <span class="hm-val">-26.7%</span>
-          </div>
-          <div class="hero-metric">
-            <span class="hm-lbl">100% Seed Reliability</span>
-            <span class="hm-val text-emerald">5 / 5</span>
-          </div>
-          <div class="hero-metric">
-            <span class="hm-lbl">Real SKY130 SPICE</span>
-            <span class="hm-val">148 / 6K</span>
-          </div>
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot"></span>
+          SkyWater 130nm &middot; Two-Stage Miller OTA Sizing Lab
         </div>
-      </section>
 
-      <!-- 12-Column Workspace Overview -->
-      <div class="hero">
-        <!-- Left Column: Problem Summary, Actions & Module Directory -->
-        <section class="hero-copy" aria-labelledby="home-heading">
-          <div class="eyebrow-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            SkyWater 130nm · tt · 27°C · 1.8V · C<sub>L</sub> = 5.0 pF
-          </div>
-          <h1 id="home-heading" class="hero-headline">
-            Analog sizing,<br />
-            <span class="text-amber">26.7% less power.</span>
-          </h1>
-          <p class="hero-sub">
-            Broad sampling hits <strong>0 / 3,000</strong> valid SKY130 OTAs. Using 20 LHS warmups and
-            5 Matérn-5/2 Gaussian Processes optimizing <code>cEI = EI × PoF</code>, ACL-BO discovers a
-            verified <strong>0.619 mW</strong> circuit within 200 evaluations—outperforming Random Search
-            by <strong>26.7%</strong> and Differential Evolution by <strong>21.2%</strong> with
-            <strong>5/5 seed reliability</strong>.
-          </p>
+        <h1 class="hero-headline">
+          Practical analog sizing,<br />
+          <span class="text-amber">without the guesswork.</span>
+        </h1>
 
-          <div class="hero-ctas">
-            <button class="btn-primary magnetic" data-nav-tab="benchmarks" type="button">
-              <span>Explore ACL-BO Lab →</span>
-            </button>
-            <button class="btn-secondary magnetic" data-nav-tab="story" type="button">
-              <span>Read EL Report Story →</span>
-            </button>
-            <button id="home-ngspice-btn" class="btn-ghost" type="button">⚡ Run NGSPICE Simulation Demo</button>
-          </div>
+        <p class="hero-subcopy">
+          Designing a SkyWater 130nm operational amplifier means balancing gain, bandwidth, phase margin, and power&mdash;where adjusting one transistor size shifts every other spec. We built this lab to help students and circuit designers explore those trade-offs interactively, compare optimization approaches side by side, and test real SKY130 netlists in NGSPICE without tedious manual trial-and-error.
+        </p>
 
-          <!-- Module Directory -->
-          <section class="portals-grid" aria-label="Lab Portals">
-            <button class="portal-card" data-nav-tab="story" type="button">
-              <div class="portal-row-head">
-                <span class="portal-num">01</span>
-                <h2>EL Story</h2>
-                <span class="portal-link">Open Story Rail →</span>
-              </div>
-              <p>Guided 4-step scrollytelling from the 0-in-3,000 analog wall to the 0.619 mW breakthrough.</p>
-            </button>
-            <button class="portal-card" data-nav-tab="benchmarks" type="button">
-              <div class="portal-row-head">
-                <span class="portal-num">02</span>
-                <h2>Benchmarks</h2>
-                <span class="portal-link">Launch 200-Try Race →</span>
-              </div>
-              <p>200-evaluation convergence race, Pareto frontier, and formal M1–M4 multi-seed metrics.</p>
-            </button>
-            <button class="portal-card" data-nav-tab="code" type="button">
-              <div class="portal-row-head">
-                <span class="portal-num">04</span>
-                <h2>Code &amp; Try It</h2>
-                <span class="portal-link">Open Live Playground →</span>
-              </div>
-              <p>Live 8-knob OTA simulator, 27-corner PVT matrix, and syntax-highlighted Python pipeline.</p>
-            </button>
-          </section>
-        </section>
+        <div class="hero-ctas">
+          <button class="btn-amber btn-lg" data-nav-tab="playground">
+            Explore ACL-BO Lab <span class="arrow">&rarr;</span>
+          </button>
+          <button class="btn-ghost btn-lg" data-nav-tab="story">
+            Read EL Report Story &rarr;
+          </button>
+        </div>
 
-        <!-- Right Column: Static Two-Stage Miller OTA Schematic & Live Trace -->
-        <section class="hero-visual" aria-labelledby="home-topology-heading">
-          <div id="hero-card" class="hero-card">
-            <div class="hc-top">
-              <div>
-                <h2 id="home-topology-heading" class="hc-label">LIVE TOPOLOGY · SKY130 TWO-STAGE MILLER OTA</h2>
-                <div class="hc-sub">8 Tunable Knobs · 4 Simultaneous Specs</div>
-              </div>
-              <span class="badge-pass">4 / 4 PASS</span>
-            </div>
-
-            <!-- Interactive SVG Schematic -->
-            <div class="schematic-wrap">
-              <svg id="ota-schematic" viewBox="0 0 540 235" class="ota-svg" role="img" aria-label="Two-Stage Miller OTA Schematic">
-                <defs>
-                  <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#FCA311" stop-opacity="0.25" />
-                    <stop offset="50%" stop-color="#FCA311" stop-opacity="0.95" />
-                    <stop offset="100%" stop-color="#FCA311" stop-opacity="0.25" />
-                  </linearGradient>
-                  <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="2.5" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <!-- VDD & VSS Rails -->
-                <line x1="28" y1="22" x2="512" y2="22" stroke="url(#railGrad)" stroke-width="2" />
-                <text x="32" y="15" class="svg-rail">VDD = 1.8V</text>
-                <line x1="28" y1="214" x2="512" y2="214" stroke="#334E7B" stroke-width="1.8" stroke-dasharray="4 3" />
-                <text x="32" y="229" class="svg-rail-muted">VSS = 0V</text>
-
-                <!-- Routing Wires -->
-                <path id="path-stage1" d="M 115 22 L 115 162 L 175 162 L 175 214" fill="none" stroke="#3A5683" stroke-width="1.8" />
-                <path id="path-signal" d="M 235 22 L 235 126 L 325 126 L 395 126 L 468 126" fill="none" stroke="#FCA311" stroke-width="2" stroke-opacity="0.7" />
-                <path id="path-stage2" d="M 395 22 L 395 214" fill="none" stroke="#3A5683" stroke-width="1.8" />
-                <path id="path-miller" d="M 235 92 L 312 92 L 395 92" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="3 2" />
-                <line x1="175" y1="162" x2="235" y2="162" stroke="#3A5683" stroke-width="1.8" />
-                <line x1="235" y1="126" x2="235" y2="162" stroke="#3A5683" stroke-width="1.8" />
-                <line x1="468" y1="126" x2="468" y2="214" stroke="#3A5683" stroke-width="1.8" />
-
-                <!-- Animated Electron Packets -->
-                <circle r="3.5" fill="#FCA311" filter="url(#glowAmber)">
-                  <animateMotion dur="2.6s" repeatCount="indefinite" path="M 235 22 L 235 126 L 395 126 L 468 126" />
-                </circle>
-                <circle r="3" fill="#34D399" filter="url(#glowAmber)">
-                  <animateMotion dur="2.2s" repeatCount="indefinite" path="M 395 92 L 235 92" />
-                </circle>
-                <circle r="3" fill="#60A5FA">
-                  <animateMotion dur="3.1s" repeatCount="indefinite" path="M 115 22 L 115 162 L 175 162 L 175 214" />
-                </circle>
-                <circle r="3.2" fill="#FCA311" filter="url(#glowAmber)">
-                  <animateMotion dur="2.0s" repeatCount="indefinite" path="M 395 22 L 395 214" />
-                </circle>
-
-                <!-- Interactive Transistor Blocks -->
-                <g class="ota-block" data-param="W34">
-                  <rect x="86" y="42" width="178" height="34" rx="8" />
-                  <text x="175" y="57" class="blk-title">M3–M4 Active Load</text>
-                  <text x="175" y="70" class="blk-sub">W34 = 41.5 µm</text>
-                </g>
-
-                <g class="ota-block" data-param="W12">
-                  <rect x="86" y="106" width="178" height="38" rx="8" />
-                  <text x="175" y="122" class="blk-title">M1–M2 Diff Pair (Vin±)</text>
-                  <text x="175" y="136" class="blk-sub">W12 = 44.5 µm · L = 0.35 µm</text>
-                </g>
-
-                <g class="ota-block" data-param="Ibias">
-                  <rect x="112" y="168" width="126" height="34" rx="8" />
-                  <text x="175" y="183" class="blk-title">M5 Tail / Ibias</text>
-                  <text x="175" y="196" class="blk-sub">W5 = 20.5 µm · 60 µA</text>
-                </g>
-
-                <g class="ota-block ota-block-green" data-param="Cc">
-                  <rect x="282" y="76" width="76" height="32" rx="7" />
-                  <text x="320" y="90" class="blk-title">Miller Cc</text>
-                  <text x="320" y="102" class="blk-sub">1.90 pF</text>
-                </g>
-
-                <g class="ota-block ota-block-amber" data-param="W6">
-                  <rect x="348" y="42" width="96" height="36" rx="8" />
-                  <text x="396" y="58" class="blk-title">Stage 2 M6</text>
-                  <text x="396" y="71" class="blk-sub">W6 = 176 µm</text>
-                </g>
-
-                <g class="ota-block" data-param="W7">
-                  <rect x="348" y="156" width="96" height="36" rx="8" />
-                  <text x="396" y="172" class="blk-title">Bias Load M7</text>
-                  <text x="396" y="185" class="blk-sub">W7 = 95 µm</text>
-                </g>
-
-                <!-- Output Load CL -->
-                <rect x="444" y="150" width="68" height="34" rx="7" fill="#111E36" stroke="#334E7B" />
-                <text x="478" y="165" class="blk-title">CL = 5 pF</text>
-                <text x="478" y="177" class="blk-sub">Vout</text>
-                <circle cx="468" cy="126" r="4" fill="#FCA311" />
-              </svg>
-            </div>
-
-            <!-- Live AC Small-Signal & cEI Surrogate Oscilloscope Strip -->
-            <div class="osc-strip">
-              <div class="osc-header">
-                <span class="mono-xs">CH1: AC Small-Signal · CH2: cEI Surrogate Acquisition</span>
-                <span class="mono-xs text-emerald">GBW 61.3 MHz · PM 61.4°</span>
-              </div>
-              <canvas id="hero-wave-canvas"></canvas>
-            </div>
-
-            <!-- Clickable Seed 20 Winner Pill -->
-            <button id="hero-winner-pill" class="winner-pill" type="button">
-              <div class="wp-left">
-                <span class="wp-badge">SEED 20 · RUN #86</span>
-                <span class="wp-power">0.619 mW</span>
-                <span class="wp-specs">Gain 63.4 dB · GBW 61.3 MHz · PM 61.4°</span>
-              </div>
-              <span class="wp-cta">Inspect 8 Knobs →</span>
-            </button>
-          </div>
-        </section>
+        <div class="hero-secondary-action">
+          <button class="btn-ghost btn-sm ngspice-trigger-btn" id="home-ngspice-btn">
+            &#9889; Run NGSPICE Simulation Demo
+          </button>
+        </div>
       </div>
-    </main>
-  </div>
 
+      <!-- Clean 3-Row Module Directory -->
+      <section class="portals-grid" aria-label="Lab Modules">
+        <article class="portal-card" data-nav-tab="story">
+          <div class="portal-top">
+            <span class="portal-num">01</span>
+            <span class="portal-link">Open Story Rail &rarr;</span>
+          </div>
+          <h3>EL Story</h3>
+          <p>Walk through the analog sizing bottleneck, constraint trade-offs, and our optimization workflow step by step.</p>
+        </article>
+
+        <article class="portal-card" data-nav-tab="benchmarks">
+          <div class="portal-top">
+            <span class="portal-num">02</span>
+            <span class="portal-link">Launch 200-Try Race &rarr;</span>
+          </div>
+          <h3>Benchmarks</h3>
+          <p>Compare convergence curves, Pareto trade-offs, and multi-seed metrics across optimization methods.</p>
+        </article>
+
+        <article class="portal-card" data-nav-tab="playground">
+          <div class="portal-top">
+            <span class="portal-num">04</span>
+            <span class="portal-link">Open Live Playground &rarr;</span>
+          </div>
+          <h3>Code &amp; Try It</h3>
+          <p>Tune all 8 transistor sizing knobs live, inspect corner behavior, and run NGSPICE simulations.</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Hidden bindings kept off-screen so app.js initializes cleanly without errors -->
+    <div class="sr-hidden-bindings" aria-hidden="true">
+      <div id="hero-card">
+        <svg id="ota-schematic" viewBox="0 0 540 310"></svg>
+        <canvas id="hero-wave-canvas"></canvas>
+        <div id="hero-winner-pill"></div>
+      </div>
+    </div>
+  </section>
   <!-- ==================== VIEW 2: EXPLORE ACL-BO LAB ==================== -->
   <div id="explore-view" class="explore-view hidden">
     <header class="subnav">
